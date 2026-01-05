@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch 10: IP & Subnetting - Computer Networks</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <button class="menu-toggle" onclick="toggleSidebar()">☰ Menu</button>
+
+    <nav class="sidebar" id="sidebar">
+        <h2>Contents</h2>
+        <ul class="nav-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="chapter1.html">Ch 1: Fundamentals</a></li>
+            <li><a href="chapter2.html">Ch 2: Hardware</a></li>
+            <li><a href="chapter3.html">Ch 3: Delay & Time</a></li>
+            <li><a href="chapter4.html">Ch 4: Security</a></li>
+            <li><a href="chapter5.html">Ch 5: HTTP (App)</a></li>
+            <li><a href="chapter6.html">Ch 6: SMTP & DNS</a></li>
+            <li><a href="chapter7.html">Ch 7: Transport & UDP</a></li>
+            <li><a href="chapter8.html">Ch 8: RDT & TCP</a></li>
+            <li><a href="chapter9.html">Ch 9: Sheet Solutions</a></li>
+            <li><a href="chapter10.html" class="active">Ch 10: IP & Subnetting</a></li>
+            <li><a href="chapter11.html">Ch 11: Routing Algorithms</a></li>
+            <li><a href="chapter12.html">Ch 12: Wireless Part 1</a></li>
+            <li><a href="chapter13.html">Ch 13: Wireless Part 2</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="chapter-container">
+            <div class="chapter-header-block">
+                <div class="breadcrumb">Chapter 10</div>
+                <h1>IP Addressing & Subnetting</h1>
+                <p>A deep dive into IPv4 structure, addressing classes, and the logic of subnetting.</p>
+            </div>
+
+            <!-- SECTION 1: IPv4 Format -->
+            <section style="margin-bottom: 5rem;">
+                IPv4 Address Format</h2>
+
+                <div class="content-card">
+                    <p
+                        style="margin-bottom: 2rem; font-size: 1.1rem; color: var(--text-secondary); text-align: center;">
+                        The IPv4 address is a unique 32-bit identifier for a host or router interface.
+                    </p>
+
+                    <!-- Visual IP Structure -->
+                    <div
+                        style="background: rgba(255,255,255,0.02); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 2rem;">
+                        <h3 style="color: var(--accent); margin-bottom: 1.5rem; text-align: center;">Dotted Decimal
+                            Notation</h3>
+
+                        <div
+                            style="display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                            <!-- Octet 1 -->
+                            <div style="text-align: center;">
+                                <div style="font-size: 2.5rem; font-weight: bold; color: var(--accent);">192</div>
+                                <div style="font-family: monospace; color: var(--text-secondary);">11000000</div>
+                                <div style="font-size: 0.8rem; margin-top: 0.5rem; opacity: 0.7;">1st Octet</div>
+                            </div>
+                            <div style="font-size: 2.5rem; color: var(--border);">.</div>
+                            <!-- Octet 2 -->
+                            <div style="text-align: center;">
+                                <div style="font-size: 2.5rem; font-weight: bold; color: var(--accent);">168</div>
+                                <div style="font-family: monospace; color: var(--text-secondary);">10101000</div>
+                                <div style="font-size: 0.8rem; margin-top: 0.5rem; opacity: 0.7;">2nd Octet</div>
+                            </div>
+                            <div style="font-size: 2.5rem; color: var(--border);">.</div>
+                            <!-- Octet 3 -->
+                            <div style="text-align: center;">
+                                <div style="font-size: 2.5rem; font-weight: bold; color: var(--accent);">43</div>
+                                <div style="font-family: monospace; color: var(--text-secondary);">00101011</div>
+                                <div style="font-size: 0.8rem; margin-top: 0.5rem; opacity: 0.7;">3rd Octet</div>
+                            </div>
+                            <div style="font-size: 2.5rem; color: var(--border);">.</div>
+                            <!-- Octet 4 -->
+                            <div style="text-align: center;">
+                                <div style="font-size: 2.5rem; font-weight: bold; color: var(--accent);">241</div>
+                                <div style="font-family: monospace; color: var(--text-secondary);">11110001</div>
+                                <div style="font-size: 0.8rem; margin-top: 0.5rem; opacity: 0.7;">4th Octet</div>
+                            </div>
+                        </div>
+
+                        <div
+                            style="margin-top: 2rem; padding: 1rem; background: rgba(88, 166, 255, 0.05); border-radius: 8px; text-align: center;">
+                            <i class="fas fa-info-circle" style="color: var(--accent);"></i>
+                            Total = <strong>32 Bits</strong> (4 Bytes) | Each octet = <strong>8 Bits</strong> (1 Byte)
+                        </div>
+                    </div>
+
+                    <div style="direction: rtl; text-align: right; color: var(--text-secondary); line-height: 1.8;">
+                        عنوان الـ IP بيتكون من 32 بت، متقسمين لـ 4 مجموعات (كل واحدة اسمها
+                        Octet). كل Octet فيه 8 بت، وبنكتبهم بالأرقام العادية (Decimal) عشان نسهل قراءتهم.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: IP Classes -->
+            <section style="margin-bottom: 5rem;">
+                IP Addressing Classes (Deep Dive)</h2>
+
+                <div class="content-card">
+                    <div
+                        style="background: rgba(255,255,255,0.02); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 2rem;">
+                        <div style="overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse; margin-bottom: 2rem;">
+                                <thead>
+                                    <tr style="background: rgba(255,255,255,0.05); color: var(--accent);">
+                                        <th style="padding: 1rem; border: 1px solid var(--border);">Class</th>
+                                        <th style="padding: 1rem; border: 1px solid var(--border);">Range (1st Octet)
+                                        </th>
+                                        <th style="padding: 1rem; border: 1px solid var(--border);">Structure</th>
+                                        <th style="padding: 1rem; border: 1px solid var(--border);">Max Hosts</th>
+                                        <th style="padding: 1rem; border: 1px solid var(--border);">Target User</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td
+                                            style="padding: 1rem; border: 1px solid var(--border); font-weight: bold; color: var(--accent);">
+                                            Class A</td>
+                                        <td style="padding: 1rem; border: 1px solid var(--border);">1 - 126</td>
+                                        <td style="padding: 1rem; border: 1px solid var(--border);">N . H . H . H</td>
+                                        <td style="padding: 1rem; border: 1px solid var(--border);">16,777,214</td>
+                                        <td style="padding: 1rem; border: 1px solid var(--border);">Governments & Giant
+                                            Corps</td>
+                                    </tr>
+                                    <tr>
+                                        <td
+                                            style="padding: 1rem; border: 1px solid var(--border); font-weight: bold; color: var(--success);">
+                                            Class B</td>
+                                        <td style="padding: 1rem; border: 1px solid var(--border);">128 - 191</td>
+                                        <td style="padding: 1rem; border: 1px solid var(--border);">N . N . H . H</td>
+                                        <td style="padding: 1rem; border: 1px solid var(--border);">65,534</td>
+                                        <td style="padding: 1rem; border: 1px solid var(--border);">Medium to Large
+                                            Companies</td>
+                                    </tr>
+                                    <tr>
+                                        <td
+                                            style="padding: 1rem; border: 1px solid var(--border); font-weight: bold; color: #ffb86c;">
+                                            Class C</td>
+                                        <td style="padding: 1rem; border: 1px solid var(--border);">192 - 223</td>
+                                        <td style="padding: 1rem; border: 1px solid var(--border);">N . N . N . H</td>
+                                        <td style="padding: 1rem; border: 1px solid var(--border);">254</td>
+                                        <td style="padding: 1rem; border: 1px solid var(--border);">Small Groups & Home
+                                            LANs</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Class Details -->
+                        <div
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                            <div
+                                style="padding: 1.5rem; background: rgba(88, 166, 255, 0.05); border-radius: 12px; border-left: 4px solid var(--accent);">
+                                <h4 style="color: var(--accent); margin-bottom: 0.5rem;">The "Missing" 127</h4>
+                                <p style="font-size: 0.95rem;">Address <strong>127.0.0.1</strong> is reserved for
+                                    <strong>Loopback</strong> (diagnostics). It points back to your own machine.
+                                </p>
+                                <div
+                                    style="direction: rtl; text-align: right; margin-top: 10px; font-size: 0.85rem; opacity: 0.8;">
+                                    ليه كلاس A بيقف عند 126؟ عشان 127 متجوزة للـ localhost (جهازك نفسه).
+                                </div>
+                            </div>
+                            <div
+                                style="padding: 1.5rem; background: rgba(255,184,108,0.05); border-radius: 12px; border-left: 4px solid #ffb86c;">
+                                <h4 style="color: #ffb86c; margin-bottom: 0.5rem;">Multicasting (Class D)</h4>
+                                <p style="font-size: 0.95rem;">Used for streaming (Audio/Video). Instead of 1-to-1
+                                    (Unicast), it is 1-to-Many.</p>
+                                <div
+                                    style="direction: rtl; text-align: right; margin-top: 10px; font-size: 0.85rem; opacity: 0.8;">
+                                    الـ Multicast يعني ببعت داتا واحدة لكل اللي مشتركين في "قناة" معينة (زي البث
+                                    المباشر).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Subnet Mask & Host Determination -->
+            <section style="margin-bottom: 5rem;">
+                Subnetting Mechanics</h2>
+
+                <div class="content-card">
+                    <div
+                        style="background: rgba(0,0,0,0.2); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 3rem;">
+                        <h3 style="color: var(--accent); margin-bottom: 1.5rem;">How many Hosts can we have? (The Power
+                            of 2)</h3>
+                        <p style="margin-bottom: 2rem;">The separation between Network and Host is defined by the
+                            <strong>Subnet Mask</strong>. If we have 16 bits for Hosts, how many IPs is that?
+                        </p>
+
+                        <!-- Visual Host Calculation -->
+                        <div
+                            style="text-align: center; background: rgba(255,255,255,0.02); padding: 2rem; border-radius: 12px;">
+                            <div
+                                style="display: flex; justify-content: center; align-items: center; gap: 2rem; margin-bottom: 1.5rem;">
+                                <div style="text-align: center;">
+                                    <div style="font-size: 0.9rem; opacity: 0.7;">Network Portion</div>
+                                    <div
+                                        style="padding: 10px 20px; background: var(--accent); color: #000; font-weight: bold; border-radius: 4px;">
+                                        172 . 16</div>
+                                    <div style="font-size: 0.8rem; margin-top: 5px;">16 Bits</div>
+                                </div>
+                                <div style="font-size: 2rem; color: var(--border);">|</div>
+                                <div style="text-align: center;">
+                                    <div style="font-size: 0.9rem; opacity: 0.7;">Host Portion</div>
+                                    <div
+                                        style="padding: 10px 20px; background: var(--success); color: #000; font-weight: bold; border-radius: 4px;">
+                                        0 . 0</div>
+                                    <div style="font-size: 0.8rem; margin-top: 5px;">16 Bits (N)</div>
+                                </div>
+                            </div>
+
+                            <div
+                                style="background: rgba(80, 250, 123, 0.1); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--success); display: inline-block;">
+                                <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">Formula: <strong>2<sup>N</sup> -
+                                        2</strong></div>
+                                <div style="font-size: 1.5rem; font-weight: bold; color: var(--success);">2<sup>16</sup>
+                                    - 2 = 65,534 Hosts</div>
+                            </div>
+                        </div>
+
+                        <div
+                            style="direction: rtl; text-align: right; margin-top: 2rem; background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: 8px;">
+                            <h4 style="color: var(--accent); margin-bottom: 1rem;">⚠️ ليه بنطرح 2؟ (Reserved Addresses)
+                            </h4>
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="margin-bottom: 0.5rem;"><i class="fas fa-exclamation-triangle"
+                                        style="color: #ff5555;"></i> <strong>الـ 0:</strong> محجوز لعنوان الشبكة نفسها
+                                    (Network Address).</li>
+                                <li><i class="fas fa-exclamation-triangle" style="color: #ff5555;"></i> <strong>الـ 255
+                                        (أو آخر رقم):</strong> محجوز للـ Broadcast (عشان تبعت رسالة لكل الناس في
+                                    الشبكة).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- CIDR SECTION -->
+                    <div
+                        style="background: rgba(255,255,255,0.02); padding: 2rem; border-radius: 12px; border: 1px solid var(--border);">
+                        <h3 style="color: var(--accent); margin-bottom: 1.5rem;">CIDR: The Solution to IP Exhaustion
+                        </h3>
+                        <p style="margin-bottom: 1.5rem;">Old "Classful" addressing was wasteful. If you needed 300
+                            hosts, Class C was too small (254) and Class B was too big (65k).<br><br>
+                            <strong>CIDR (Classless Inter-Domain Routing)</strong> allows us to define the network
+                            boundary at <strong>any bit</strong> using <code>/Notation</code>.
+                        </p>
+
+                        <div
+                            style="background: #000; padding: 1.5rem; border-radius: 8px; border: 1px solid var(--success); font-family: monospace;">
+                            <div style="color: var(--success); margin-bottom: 10px;">// Subnet Mask Breakdown for /26
+                            </div>
+                            <div>Binary: <span
+                                    style="color: #fff;">11111111.11111111.11111111.<strong>11</strong>000000</span>
+                            </div>
+                            <div style="margin-top: 5px;">Bits: &nbsp;&nbsp;&nbsp;8 bits + 8 bits + 8 bits + <strong>2
+                                    bits</strong> = 26</div>
+                            <div style="margin-top: 5px; color: var(--accent);">Decimal: 255.255.255.192</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: Subnetting Formulas & Step-by-Step -->
+            <section style="margin-bottom: 5rem;">
+                Practical Subnetting Tutorial</h2>
+
+                <div class="content-card">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem;">
+                        <div
+                            style="background: rgba(88, 166, 255, 0.05); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--accent); position: relative;">
+                            <span
+                                style="position: absolute; top: -10px; right: 20px; background: var(--accent); color: #000; padding: 2px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: bold;">SUB-NETS</span>
+                            <h4 style="color: var(--accent); margin-bottom: 1rem;">Subnets (الشبكات)</h4>
+                            <div style="font-size: 1.8rem; font-weight: bold;">2<sup>y</sup></div>
+                            <p style="font-size: 0.85rem; opacity: 0.8;">y = bits borrowed from Host portion.</p>
+                        </div>
+                        <div
+                            style="background: rgba(80, 250, 123, 0.05); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--success); position: relative;">
+                            <span
+                                style="position: absolute; top: -10px; right: 20px; background: var(--success); color: #000; padding: 2px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: bold;">HOSTS</span>
+                            <h4 style="color: var(--success); margin-bottom: 1rem;">Hosts (الأجهزة)</h4>
+                            <div style="font-size: 1.8rem; font-weight: bold;">2<sup>x</sup> - 2</div>
+                            <p style="font-size: 0.85rem; opacity: 0.8;">x = remaining Host bits after borrowing.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step-by-Step Example -->
+                    <div
+                        style="background: rgba(255,255,255,0.02); padding: 2.5rem; border-radius: 12px; border: 1px solid var(--border);">
+                        <h3 style="color: #ff7b72; margin-bottom: 2rem; text-align: center;">Solving a Subnetting
+                            Problem</h3>
+
+                        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                            <!-- Step 1 -->
+                            <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+                                <div
+                                    style="background: #ff7b72; color: #000; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: bold;">
+                                    1</div>
+                                <div>
+                                    <strong style="color: #fff;">Identify the default class mask:</strong>
+                                    <p style="font-size: 0.95rem; opacity: 0.8; margin-top: 5px;">For 192.168.43.0, it's
+                                        Class C (Default /24).</p>
+                                </div>
+                            </div>
+                            <!-- Step 2 -->
+                            <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+                                <div
+                                    style="background: #ff7b72; color: #000; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: bold;">
+                                    2</div>
+                                <div>
+                                    <strong style="color: #fff;">Calculate Borrowed Bits (y):</strong>
+                                    <p style="font-size: 0.95rem; opacity: 0.8; margin-top: 5px;">We have /26. Borrowed
+                                        bits = 26 - 24 = <strong>2 bits</strong>.</p>
+                                </div>
+                            </div>
+                            <!-- Step 3 -->
+                            <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+                                <div
+                                    style="background: #ff7b72; color: #000; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: bold;">
+                                    3</div>
+                                <div>
+                                    <strong style="color: #fff;">Build the Network Ranges:</strong>
+                                    <p style="font-size: 0.95rem; opacity: 0.8; margin-top: 5px;">Increment = 256 - 192
+                                        = <strong>64</strong>.</p>
+                                    <table
+                                        style="width: 100%; margin-top: 15px; border-collapse: collapse; font-size: 0.85rem;">
+                                        <tr style="color: var(--accent); border-bottom: 1px solid var(--border);">
+                                            <th style="padding: 10px; text-align: left;">Net ID</th>
+                                            <th style="padding: 10px; text-align: left;">First Host</th>
+                                            <th style="padding: 10px; text-align: left;">Last Host</th>
+                                            <th style="padding: 10px; text-align: left;">Broadcast</th>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 10px;">.0</td>
+                                            <td style="padding: 10px;">.1</td>
+                                            <td style="padding: 10px;">.62</td>
+                                            <td style="padding: 10px; color: #ff5555;">.63</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 10px;">.64</td>
+                                            <td style="padding: 10px;">.65</td>
+                                            <td style="padding: 10px;">.126</td>
+                                            <td style="padding: 10px; color: #ff5555;">.127</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 10px;">.128</td>
+                                            <td style="padding: 10px;">.129</td>
+                                            <td style="padding: 10px;">.190</td>
+                                            <td style="padding: 10px; color: #ff5555;">.191</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 10px;">.192</td>
+                                            <td style="padding: 10px;">.193</td>
+                                            <td style="padding: 10px;">.254</td>
+                                            <td style="padding: 10px; color: #ff5555;">.255</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            style="direction: rtl; text-align: right; margin-top: 2.5rem; padding: 1.5rem; background: rgba(255,123,114,0.05); border-radius: 8px; border-right: 4px solid #ff7b72;">
+                            أول رقم دايماً هو Network ID (ممنوع لجهاز ياخده)، وآخر
+                            رقم هو Broadcast (ممنوع لجهاز ياخده). عشان كدة ديماً بنطرح 2 من عدد الأجهزة المتاحة.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: Private IP Protection -->
+            <section style="margin-bottom: 5rem;">
+                Private IP Ranges</h2>
+
+                <div class="content-card">
+                    <p style="margin-bottom: 1.5rem;">Private IP addresses are used for internal networks and are
+                        <strong>not routable</strong> on the public internet.
+                    </p>
+
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div
+                            style="padding: 1rem; background: rgba(255,121,198,0.05); border-radius: 8px; border-left: 5px solid #ff79c6;">
+                            <strong>Class A:</strong> 10.0.0.0 &rarr; 10.255.255.255
+                        </div>
+                        <div
+                            style="padding: 1rem; background: rgba(255,121,198,0.05); border-radius: 8px; border-left: 5px solid #ff79c6;">
+                            <strong>Class B:</strong> 172.16.0.0 &rarr; 172.31.255.255
+                        </div>
+                        <div
+                            style="padding: 1rem; background: rgba(255,121,198,0.05); border-radius: 8px; border-left: 5px solid #ff79c6;">
+                            <strong>Class C:</strong> 192.168.0.0 &rarr; 192.168.255.255
+                        </div>
+                    </div>
+
+                    <div style="direction: rtl; text-align: right; margin-top: 2rem; color: var(--text-secondary);">
+                        ليه فيه Private IPs؟ عشان نقدر نستخدم عناوين IP ملايين المرات جوه الشركات
+                        والبيوت من غير ما نخلص العناوين المتاحة في العالم، وبنحتاج راوتر (NAT) عشان يخرجنا للنت الحقيقي.
+                    </div>
+                </div>
+            </section>
+
+            <!-- PRACTICE ZONE (QUIZ) -->
+            <section class="quiz-section">
+                <h2 style="text-align: center; color: var(--success); font-size: 2.2rem; margin-bottom: 3rem;">
+                    Practice Arena 🎯
+                </h2>
+
+                <div id="quiz-container">
+                    <div class="question-card" data-correct="2">
+                        <div class="question-text">1. An IPv4 address is divided into which two primary identifiers?
+                        </div>
+                        <div class="options-container">
+                            <button class="option-btn" onclick="checkAnswer(this, 0)">A) Source & Destination
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 1)">B) MAC & IP Addresses
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 2)">C) Network ID & Host ID
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 3)">D) Internal & External Ports
+                                <span></span></button>
+                        </div>
+                        <div class="explanation-box"></div>
+                    </div>
+
+                    <div class="question-card" data-correct="3">
+                        <div class="question-text">2. What is the total length of an IPv4 address in bits?</div>
+                        <div class="options-container">
+                            <button class="option-btn" onclick="checkAnswer(this, 0)">A) 8 bits <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 1)">B) 16 bits <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 2)">C) 64 bits <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 3)">D) 32 bits <span></span></button>
+                        </div>
+                        <div class="explanation-box"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>

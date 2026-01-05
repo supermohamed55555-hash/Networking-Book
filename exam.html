@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Zone - Network Master</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .filter-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+            font-weight: bold;
+        }
+
+        .exam-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .hidden-question {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <button class="menu-toggle" onclick="toggleSidebar()">☰ Menu</button>
+
+    <nav class="sidebar" id="sidebar">
+        <h2>Contents</h2>
+        <ul class="nav-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="chapter1.html">Ch 1: Fundamentals</a></li>
+            <li><a href="chapter2.html">Ch 2: Hardware</a></li>
+            <li><a href="chapter3.html">Ch 3: Delay & Time</a></li>
+            <li><a href="chapter4.html">Ch 4: Security</a></li>
+            <li><a href="chapter5.html">Ch 5: HTTP (App)</a></li>
+            <li><a href="chapter6.html">Ch 6: SMTP & DNS</a></li>
+            <li><a href="chapter7.html">Ch 7: Transport & UDP</a></li>
+            <li><a href="chapter8.html">Ch 8: RDT & TCP</a></li>
+            <li><a href="chapter9.html">Ch 9: Sheet Solutions</a></li>
+            <li><a href="chapter10.html">Ch 10: IP & Subnetting</a></li>
+            <li><a href="chapter11.html">Ch 11: Routing Algorithms</a></li>
+            <li><a href="chapter12.html">Ch 12: Wireless Part 1</a></li>
+            <li><a href="chapter13.html">Ch 13: Wireless Part 2</a></li>
+            <li><a href="exam.html" class="active">Exam Hub</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="chapter-container">
+            <div class="chapter-header-block">
+                <div class="breadcrumb">Knowledge Validation</div>
+                <h1>Exam Hub: Challenge Your Mind</h1>
+                <p>Interactive questions covering all chapters from Fundamentals to Wireless Networks.</p>
+            </div>
+
+            <div class="filter-container">
+                <button class="filter-btn active" onclick="filterQuestions('all', this)">All Questions</button>
+                <button class="filter-btn" onclick="filterQuestions('chapter1', this)">Ch 1</button>
+                <button class="filter-btn" onclick="filterQuestions('chapter2', this)">Ch 2</button>
+                <button class="filter-btn" onclick="filterQuestions('chapter3', this)">Ch 3</button>
+                <button class="filter-btn" onclick="filterQuestions('chapter56', this)">App Layer</button>
+                <button class="filter-btn" onclick="filterQuestions('chapter78', this)">Transport</button>
+                <button class="filter-btn" onclick="filterQuestions('chapter10', this)">IP</button>
+                <button class="filter-btn" onclick="filterQuestions('chapter1213', this)">Wireless</button>
+            </div>
+
+            <div id="exam-container">
+                <!-- Questions will be dynamically loaded from script.js -->
+                <div class="loading-text" style="text-align: center; color: var(--text-secondary);">Loading Challenge
+                    Arena...</div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderExam();
+        });
+
+        function filterQuestions(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('.question-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden-question');
+                } else {
+                    card.classList.add('hidden-question');
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

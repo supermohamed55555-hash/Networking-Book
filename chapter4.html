@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 4: Tools & Security</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body><button class="menu-toggle" onclick="toggleSidebar()">? Menu</button>
+
+    <nav class="sidebar" id="sidebar">
+        <h2>Contents</h2>
+        <ul class="nav-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="chapter1.html">Ch 1: Fundamentals</a></li>
+            <li><a href="chapter2.html">Ch 2: Hardware</a></li>
+            <li><a href="chapter3.html">Ch 3: Delay & Time</a></li>
+            <li><a href="chapter4.html" class="active">Ch 4: Security</a></li>
+            <li><a href="chapter5.html">Ch 5: HTTP (App)</a></li>
+            <li><a href="chapter6.html">Ch 6: SMTP & DNS</a></li>
+            <li><a href="chapter7.html">Ch 7: Transport (UDP)</a></li>
+            <li><a href="chapter8.html">Ch 8: TCP (Reliability)</a></li>
+            <li><a href="chapter9.html">Ch 9: Sheet Solutions</a></li>
+            <li><a href="chapter10.html">Ch 10: IP & Subnetting</a></li>
+            <li><a href="chapter11.html">Ch 11: Routing Algorithms</a></li>
+            <li><a href="chapter12.html">Ch 12: Wireless Part 1</a></li>
+            <li><a href="chapter13.html">Ch 13: Wireless Part 2</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="chapter-container">
+            <div class="chapter-header-block">
+                <div class="breadcrumb">Chapter 04</div>
+                <h1>Tools & Network Security</h1>
+            </div>
+
+            <!-- Tools -->
+            <div class="content-card">
+                <h2>Ping & Traceroute</h2>
+
+                <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+
+                    <!-- Ping -->
+                    <div
+                        style="flex: 1; min-width: 300px; background: rgba(57, 211, 83, 0.1); border-left: 5px solid #39d353; padding: 1.5rem; border-radius: 8px;">
+                        <h3 style="color: #39d353; margin-top: 0;">1. Ping Tool</h3>
+                        <p>Checks if a destination is reachable. (Connectivity Check)</p>
+                        <div style="text-align: right; direction: rtl; color: var(--text-secondary); margin-top: 1rem;">
+                            <p>أداة بنستخدمها عشان نعرف بس الجهاز اللي متوصل ده "عايش" ولا لا، يعني فيه اتصال بينا وبينه
+                                ولا اتقطع.</p>
+                        </div>
+                    </div>
+
+                    <!-- Traceroute -->
+                    <div
+                        style="flex: 1; min-width: 300px; background: rgba(88, 166, 255, 0.1); border-left: 5px solid #58a6ff; padding: 1.5rem; border-radius: 8px;">
+                        <h3 style="color: #58a6ff; margin-top: 0;">2. Traceroute Tool</h3>
+                        <p>Measures delay for every router along the path.</p>
+                        <p style="font-size: 0.9rem;"><strong>Detailed Path Map using TTL</strong></p>
+                        <div style="text-align: right; direction: rtl; color: var(--text-secondary); margin-top: 1rem;">
+                            <p>ده الباشا.. مش بس بيقولك الطريق شغال، ده بيوريك كل "راوتر" في السكة والوقت اللي خده..
+                                خريطة كاملة.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Security -->
+            <div class="content-card">
+                <h2>Network Security</h2>
+                <p>Internet was originally designed for trust. Now, security is a major concern at all layers.</p>
+                <div
+                    style="background: rgba(88, 166, 255, 0.1); padding: 1rem; border-radius: 8px; border-right: 4px solid var(--accent); text-align: right; direction: rtl; margin-bottom: 2rem;">
+                    <p>الإنترنت زمان كان معمول على أساس "الثقة" بين الناس، بس دلوقتي بقى فيه "أشرار" ومحتاجين نأمن كل
+                        طبقة من طبقات الشبكة.</p>
+                </div>
+
+                <ul style="list-style: none; padding: 0;">
+                    <li
+                        style="margin-bottom: 1.5rem; border: 1px solid var(--border); padding: 1rem; border-radius: 8px;">
+                        <strong style="color: #ff7b72; font-size: 1.1rem;">1. Packet Sniffing (التجسس)</strong>
+                        <p>Reading all packets passing by (e.g. passwords) using tools like Wireshark.</p>
+                        <div
+                            style="text-align: right; direction: rtl; color: var(--text-secondary); margin-top: 0.5rem;">
+                            <p>واحد قاعد "يشم" البيانات اللي ماشية في السلك ويسرق الباسوردات.</p>
+                        </div>
+                    </li>
+                    <li
+                        style="margin-bottom: 1.5rem; border: 1px solid var(--border); padding: 1rem; border-radius: 8px;">
+                        <strong style="color: #ff7b72; font-size: 1.1rem;">2. IP Spoofing (انتحال الشخصية)</strong>
+                        <p>Injecting packets with a <span class="highlight">Fake Source IP</span>.</p>
+                        <div
+                            style="text-align: right; direction: rtl; color: var(--text-secondary); margin-top: 0.5rem;">
+                            <p>واحد بيكدب في عنوانه ويقول للشبكة "أنا أحمد" وهو مش أحمد أصلًا.</p>
+                        </div>
+                    </li>
+                    <li
+                        style="margin-bottom: 1.5rem; border: 1px solid var(--border); padding: 1rem; border-radius: 8px;">
+                        <strong style="color: #ff7b72; font-size: 1.1rem;">3. Denial of Service (DoS)</strong>
+                        <p>Overwhelming a target with bogus traffic so real users cannot access it.</p>
+                        <div
+                            style="text-align: right; direction: rtl; color: var(--text-secondary); margin-top: 0.5rem;">
+                            <p>الشلل التام! يبعت داتا كتير للسيرفر لحد ما يهنج ويوقع.</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <h3
+                    style="border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; margin-top: 2rem; color: var(--success);">
+                    Defense (الحماية)</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+
+                    <div style="background: rgba(46, 160, 67, 0.1); padding: 1rem; border-radius: 6px;">
+                        <strong>Authentication</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Proving Identity (e.g. SIM Card)</p>
+                        <div
+                            style="text-align: right; direction: rtl; font-size: 0.8rem; color: var(--text-secondary);">
+                            إثبات شخصية</div>
+                    </div>
+
+                    <div style="background: rgba(46, 160, 67, 0.1); padding: 1rem; border-radius: 6px;">
+                        <strong>Confidentiality</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Encryption (Unreadable Data)</p>
+                        <div
+                            style="text-align: right; direction: rtl; font-size: 0.8rem; color: var(--text-secondary);">
+                            تشفير البيانات</div>
+                    </div>
+
+                    <div style="background: rgba(46, 160, 67, 0.1); padding: 1rem; border-radius: 6px;">
+                        <strong>Firewalls</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Filter & Block Traffic</p>
+                        <div
+                            style="text-align: right; direction: rtl; font-size: 0.8rem; color: var(--text-secondary);">
+                            حائط الصد</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PRACTICE ZONE (QUIZ) -->
+            <section class="quiz-section">
+                <h2 style="text-align: center; color: var(--success); font-size: 2.2rem; margin-bottom: 3rem;">
+                    Practice Arena 🎯
+                </h2>
+
+                <div id="quiz-container">
+                    <div class="question-card" data-correct="2">
+                        <div class="question-text">1. Which command-line tool is used to discover the list of routers a
+                            packet passes through?</div>
+                        <div class="options-container">
+                            <button class="option-btn" onclick="checkAnswer(this, 0)">A) Ping <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 1)">B) Ipconfig <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 2)">C) Traceroute
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 3)">D) Nslookup <span></span></button>
+                        </div>
+                        <div class="explanation-box"></div>
+                    </div>
+
+                    <div class="question-card" data-correct="0">
+                        <div class="question-text">2. Which system acts as a barrier to block unauthorized incoming or
+                            outgoing network traffic?</div>
+                        <div class="options-container">
+                            <button class="option-btn" onclick="checkAnswer(this, 0)">A) Firewall <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 1)">B) Bridge <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 2)">C) Repeater <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 3)">D) Modem <span></span></button>
+                        </div>
+                        <div class="explanation-box"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>

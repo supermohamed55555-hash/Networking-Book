@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch 12: Wireless Part 1 - Computer Networks</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <button class="menu-toggle" onclick="toggleSidebar()">☰ Menu</button>
+
+    <nav class="sidebar" id="sidebar">
+        <h2>Contents</h2>
+        <ul class="nav-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="chapter1.html">Ch 1: Fundamentals</a></li>
+            <li><a href="chapter2.html">Ch 2: Hardware</a></li>
+            <li><a href="chapter3.html">Ch 3: Delay & Time</a></li>
+            <li><a href="chapter4.html">Ch 4: Security</a></li>
+            <li><a href="chapter5.html">Ch 5: HTTP (App)</a></li>
+            <li><a href="chapter6.html">Ch 6: SMTP & DNS</a></li>
+            <li><a href="chapter7.html">Ch 7: Transport & UDP</a></li>
+            <li><a href="chapter8.html">Ch 8: RDT & TCP</a></li>
+            <li><a href="chapter9.html">Ch 9: Sheet Solutions</a></li>
+            <li><a href="chapter10.html">Ch 10: IP & Subnetting</a></li>
+            <li><a href="chapter11.html">Ch 11: Routing Algorithms</a></li>
+            <li><a href="chapter12.html" class="active">Ch 12: Wireless Part 1</a></li>
+            <li><a href="chapter13.html">Ch 13: Wireless Part 2</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="chapter-container">
+            <div class="chapter-header-block">
+                <div class="breadcrumb">Chapter 12 (Week 13)</div>
+                <h1>Wireless Networks (Part 1)</h1>
+                <p>Understanding the architecture, generations, and mechanics of cellular data networks.</p>
+            </div>
+
+            <!-- SECTION 1: Mobile Data Networks -->
+            <section style="margin-bottom: 5rem;">
+                <h2>Mobile Data Networks Overview</h2>
+
+                <div class="content-card">
+                    <p style="margin-bottom: 1.5rem; font-size: 1.1rem; color: var(--text-secondary);">
+                        A mobile data network is a wireless infrastructure used by devices to access the internet via
+                        mobile carriers.
+                    </p>
+
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                        <div class="term-card" style="border-left: 4px solid var(--success);">
+                            <h4 style="color: var(--success);">Local Context (Egypt)</h4>
+                            <p>Delivered by carriers like <strong>Orange, WE, Etisalat, and Vodafone</strong>.</p>
+                        </div>
+                        <div class="term-card" style="border-left: 4px solid var(--accent);">
+                            <h4 style="color: var(--accent);">Evolution</h4>
+                            <p>From 1G (Analogue) to 5G (Ultra-fast, Low Latency).</p>
+                        </div>
+                    </div>
+
+                    <div
+                        style="direction: rtl; text-align: right; background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: 12px; border-right: 4px solid var(--accent);">
+                        شبكات الموبايل هي البنية التحتية اللي بتخلينا نفتح إنترنت من
+                        الموبايلات. في مصر الشركات اللي بتقدمها هي (أورانج، وي، اتصالات، فودافون). الشبكة بتتطور
+                        باستمرار من الـ 2G لحد الـ 5G اللي بنشوفه النهاردة.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: Network Generations -->
+            <section style="margin-bottom: 5rem;">
+                <h2>Evolution of Mobile Technologies</h2>
+
+                <div class="content-card">
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <!-- 5G -->
+                        <div
+                            style="display: flex; align-items: center; background: rgba(88, 166, 255, 0.1); padding: 1rem; border-radius: 8px;">
+                            <div style="font-size: 2rem; font-weight: bold; width: 60px; color: #58a6ff;">5G</div>
+                            <div style="flex: 1; padding-left: 1rem;"><strong>2020s:</strong> Enhanced Mobile Broadband,
+                                IoT, Ultra-low latency.</div>
+                        </div>
+                        <!-- 4G -->
+                        <div
+                            style="display: flex; align-items: center; background: rgba(80, 250, 123, 0.1); padding: 1rem; border-radius: 8px;">
+                            <div style="font-size: 2rem; font-weight: bold; width: 60px; color: #50fa7b;">4G</div>
+                            <div style="flex: 1; padding-left: 1rem;"><strong>2010s:</strong> Fast mobile broadband
+                                using IP protocols. Current Standard.</div>
+                        </div>
+                        <!-- 3G -->
+                        <div
+                            style="display: flex; align-items: center; background: rgba(255, 184, 108, 0.1); padding: 1rem; border-radius: 8px;">
+                            <div style="font-size: 2rem; font-weight: bold; width: 60px; color: #ffb86c;">3G</div>
+                            <div style="flex: 1; padding-left: 1rem;"><strong>2000s:</strong> Introduction of
+                                smartphones, data-heavy apps.</div>
+                        </div>
+                        <!-- 2G -->
+                        <div
+                            style="display: flex; align-items: center; background: rgba(189, 147, 249, 0.1); padding: 1rem; border-radius: 8px;">
+                            <div style="font-size: 2rem; font-weight: bold; width: 60px; color: #bd93f9;">2G</div>
+                            <div style="flex: 1; padding-left: 1rem;"><strong>1990s:</strong> Digital voice, SMS text
+                                messaging.</div>
+                        </div>
+                        <!-- 1G -->
+                        <div
+                            style="display: flex; align-items: center; background: rgba(255, 85, 85, 0.1); padding: 1rem; border-radius: 8px;">
+                            <div style="font-size: 2rem; font-weight: bold; width: 60px; color: #ff5555;">1G</div>
+                            <div style="flex: 1; padding-left: 1rem;"><strong>1980s:</strong> Analogue voice calls only.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Cellular Infrastructure -->
+            <section style="margin-bottom: 5rem;">
+                <h2>Cellular System Infrastructure</h2>
+
+                <div class="content-card">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;">
+                        <div>
+                            <h3 style="color: var(--accent); margin-bottom: 1.5rem;">The "Cell" Concept</h3>
+                            <ul style="line-height: 1.8;">
+                                <li>The service area is divided into <strong>Cells</strong>.</li>
+                                <li>Each cell has its own <strong>Antenna (Base Station - BS)</strong>.</li>
+                                <li>Each cell uses a specific range of <strong>Frequencies</strong>.</li>
+                                <li><strong>Low Power Transceivers:</strong> Usually 100W or less to limit interference.
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- SVG Hexagon Cell Grid -->
+                        <div style="text-align: center;">
+                            <svg viewBox="0 0 400 300"
+                                style="max-width: 100%; height: auto; background: rgba(0,0,0,0.2); border-radius: 12px;">
+                                <defs>
+                                    <polygon id="hex" points="50,0 93.3,25 93.3,75 50,100 6.7,75 6.7,25" fill="none"
+                                        stroke="#58a6ff" stroke-width="2" />
+                                </defs>
+                                <!-- Grid -->
+                                <use href="#hex" x="50" y="50" fill="rgba(88, 166, 255, 0.1)" />
+                                <use href="#hex" x="143" y="50" fill="rgba(80, 250, 123, 0.1)" />
+                                <use href="#hex" x="236" y="50" fill="rgba(88, 166, 255, 0.1)" />
+                                <use href="#hex" x="96.5" y="125" fill="rgba(80, 250, 123, 0.1)" />
+                                <use href="#hex" x="189.5" y="125" fill="rgba(255, 121, 198, 0.1)" />
+                                <use href="#hex" x="50" y="200" fill="rgba(255, 184, 108, 0.1)" />
+
+                                <!-- Antenna Icon in Center -->
+                                <circle cx="239" cy="175" r="5" fill="#fff" />
+                                <line x1="239" y1="175" x2="239" y2="155" stroke="#fff" stroke-width="2" />
+                                <text x="215" y="145" fill="#fff" font-size="10">BS (Antenna)</text>
+
+                                <text x="180" y="280" fill="#a9b1d6" font-size="14">Hexagonal Pattern Grid</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div
+                        style="margin-top: 2rem; padding: 1.5rem; background: rgba(255,255,255,0.02); border-radius: 12px; border-left: 4px solid var(--success);">
+                        <h4 style="color: var(--success); margin-bottom: 0.5rem;">Why Hexagons?</h4>
+                        <p style="font-size: 0.95rem;">Hexagons simplify <strong>switching</strong> because all adjacent
+                            antennas are equidistant. This provides steady coverage without overlapping gaps.</p>
+                        <div
+                            style="direction: rtl; text-align: right; margin-top: 1rem; opacity: 0.8; font-size: 0.9rem;">
+                            بنستخدم شكل السداسي (Hexagon) عشان المسافات بين الراوترات (Base Stations) تكون متساوية،
+                            وده بيسهل عملية التنقل (Handoff) بين الخلايا.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: Frequency Reuse -->
+            <section style="margin-bottom: 5rem;">
+                <h2>Frequency Reuse & Capacity</h2>
+
+                <div class="content-card">
+                    <p style="margin-bottom: 2rem;">Spectrum is limited. To serve millions, we must re-use the same
+                        frequencies in non-adjacent cells.</p>
+
+                    <div
+                        style="background: rgba(255, 184, 108, 0.1); padding: 1.5rem; border-radius: 12px; border: 1px solid #ffb86c; margin-bottom: 2rem;">
+                        <h4 style="color: #ffb86c; margin-bottom: 1rem;">The Reuse Formula:</h4>
+                        <div
+                            style="display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                            <div
+                                style="text-align: center; font-size: 1.2rem; background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px;">
+                                <strong>Frequencies per Cell</strong> = <span style="color: #ffb86c;">K / N</span>
+                            </div>
+                            <ul style="list-style: none; padding: 0;">
+                                <li><strong>K:</strong> Total frequencies available.</li>
+                                <li><strong>N:</strong> Cluster size (number of cells in a group).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div class="term-card" style="border-top: 3px solid #f1fa8c;">
+                            <h4 style="color: #f1fa8c;">Spectral Reuse</h4>
+                            <p>Adjacent cells <strong>must</strong> use different frequencies to avoid <strong>Crosstalk
+                                    (Interference)</strong>.</p>
+                        </div>
+                        <div class="term-card" style="border-top: 3px solid #bd93f9;">
+                            <h4 style="color: #bd93f9;">Handoff (Handover)</h4>
+                            <p>When you move between cells, the BS "hands off" your call to the next cell's antenna
+                                seamlessly. This ensures zero signal drop during migration.</p>
+                        </div>
+                    </div>
+
+                    <!-- Expansion: Spectral Reuse Example -->
+                    <div
+                        style="margin-top: 3rem; background: rgba(88, 166, 255, 0.05); padding: 2rem; border-radius: 12px; border: 1px solid var(--border);">
+                        <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Calculation Example (AMPS)</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                            <div style="font-family: monospace; background: #000; padding: 1rem; border-radius: 8px;">
+                                Total Freq (K) = 395<br>
+                                Cluster Size (N) = 7<br><br>
+                                Freq per Cell = 395 / 7 &approx; <strong>57</strong>
+                            </div>
+                            <div style="direction: rtl; text-align: right; font-size: 0.95rem;">
+                                💡 <strong>مثال بالأرقام:</strong> لو المتاح لينا 395 قناة تردد، ومتقسمين على مجموعات كل
+                                مجموعة فيها 7 خلايا (N=7)، يبقى كل خلية نصيبها 57 قناة. بنوزع الـ 57 قناة دول بحيث مفيش
+                                خليتين جنب بعض ياخدوا نفس الرقم عشان ميحصلش "شوشرة" (Interference).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: Multiple Access (FDMA, TDMA, CDMA) -->
+            <section style="margin-bottom: 5rem;">
+                <h2>Multiple Access Techniques</h2>
+
+                <div class="content-card">
+                    <p style="text-align: center; margin-bottom: 2rem; color: var(--text-secondary);">How do multiple
+                        users share the same channel without crashing?</p>
+
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                        <!-- FDMA -->
+                        <div class="term-card">
+                            <h3 style="color: #8be9fd;">FDMA</h3>
+                            <p><strong>Frequency Division:</strong> Divided by frequency bands. Each user gets a unique
+                                frequency.</p>
+                            <svg viewBox="0 0 200 100" style="margin-top: 10px;">
+                                <rect x="10" y="10" width="180" height="20" fill="rgba(139, 233, 253, 0.2)"
+                                    stroke="#8be9fd" /> <text x="70" y="25" fill="#fff" font-size="10">User 1</text>
+                                <rect x="10" y="40" width="180" height="20" fill="rgba(139, 233, 253, 0.3)"
+                                    stroke="#8be9fd" /> <text x="70" y="55" fill="#fff" font-size="10">User 2</text>
+                                <rect x="10" y="70" width="180" height="20" fill="rgba(139, 233, 253, 0.4)"
+                                    stroke="#8be9fd" /> <text x="70" y="85" fill="#fff" font-size="10">User 3</text>
+                            </svg>
+                        </div>
+                        <!-- TDMA -->
+                        <div class="term-card">
+                            <h3 style="color: #50fa7b;">TDMA</h3>
+                            <p><strong>Time Division:</strong> Same frequency but divided into <strong>Time
+                                    Slots</strong>.</p>
+                            <svg viewBox="0 0 200 100" style="margin-top: 10px;">
+                                <rect x="10" y="20" width="50" height="60" fill="rgba(80, 250, 123, 0.2)"
+                                    stroke="#50fa7b" /> <text x="15" y="55" fill="#fff" font-size="9">T1</text>
+                                <rect x="70" y="20" width="50" height="60" fill="rgba(80, 250, 123, 0.3)"
+                                    stroke="#50fa7b" /> <text x="75" y="55" fill="#fff" font-size="9">T2</text>
+                                <rect x="130" y="20" width="50" height="60" fill="rgba(80, 250, 123, 0.4)"
+                                    stroke="#50fa7b" /> <text x="135" y="55" fill="#fff" font-size="9">T3</text>
+                            </svg>
+                        </div>
+                        <!-- CDMA -->
+                        <div class="term-card">
+                            <h3 style="color: #ff79c6;">CDMA</h3>
+                            <p><strong>Code Division:</strong> All users share freq/time, but each has a <strong>Unique
+                                    Code</strong> to decode data.</p>
+                            <div style="margin-top: 10px; font-style: italic; font-size: 0.9rem; opacity: 0.7;">
+                                "Multiple people talking in a room in different languages."</div>
+                        </div>
+                    </div>
+
+                    <!-- Expansion: Frequency Hopping -->
+                    <div
+                        style="background: rgba(241, 250, 140, 0.05); padding: 2rem; border-radius: 12px; border: 1px solid #f1fa8c;">
+                        <h3 style="color: #f1fa8c; margin-bottom: 1.5rem;">Frequency
+                            Hopping</h3>
+                        <p style="margin-bottom: 1.5rem;">Users "hop" between different frequencies at fixed time
+                            intervals (Time Slots) within a frame. This prevents long-term interference on a single
+                            frequency.</p>
+
+                        <div style="text-align: center;">
+                            <svg viewBox="0 0 400 150"
+                                style="max-width: 100%; height: auto; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                <!-- Grid -->
+                                <line x1="50" y1="20" x2="50" y2="130" stroke="#8b949e" />
+                                <line x1="50" y1="130" x2="380" y2="130" stroke="#8b949e" />
+                                <text x="20" y="30" fill="#a9b1d6" font-size="10">Freq</text>
+                                <text x="360" y="145" fill="#a9b1d6" font-size="10">Time</text>
+
+                                <!-- Hopping Pattern -->
+                                <rect x="60" y="40" width="40" height="20" fill="#ff79c6" />
+                                <rect x="110" y="80" width="40" height="20" fill="#ff79c6" />
+                                <rect x="160" y="60" width="40" height="20" fill="#ff79c6" />
+                                <rect x="210" y="100" width="40" height="20" fill="#ff79c6" />
+                                <path d="M 80 50 L 130 90 L 180 70 L 230 110" fill="none" stroke="#f1fa8c"
+                                    stroke-dasharray="4" />
+                            </svg>
+                        </div>
+                        <div
+                            style="direction: rtl; text-align: right; margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+                            المستخدم مش بيفضل ثابت على تردد واحد، هو
+                            "بيتنطط" لمجموعة ترددات تانية في أوقات سريعة جداً. ده بيخلي الاتصال أصعب في الاختراق وبيقلل
+                            تأثير التشويش لو فيه تردد معين فيه "نويز".
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 6: Network Infrastructure Stack -->
+            <section style="margin-bottom: 5rem;">
+                <h2
+                    style="text-align: center; color: var(--accent); font-size: 2rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border); padding-bottom: 1rem;">
+                    🏗 Cellular System Architecture
+                </h2>
+
+                <div class="content-card">
+                    <div style="display: flex; flex-direction: column; gap: 2rem;">
+                        <div
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                            <div class="term-card" style="text-align: center;">
+                                <i class="fas fa-mobile-alt" style="font-size: 2rem; color: var(--accent);"></i>
+                                <h4>MS</h4>
+                                <p style="font-size: 0.8rem;">Mobile Station (Your Phone)</p>
+                            </div>
+                            <div class="term-card" style="text-align: center;">
+                                <i class="fas fa-tower-broadcast" style="font-size: 2rem; color: var(--success);"></i>
+                                <h4>BS / BTS</h4>
+                                <p style="font-size: 0.8rem;">Base Transceiver Station</p>
+                            </div>
+                            <div class="term-card" style="text-align: center;">
+                                <i class="fas fa-server" style="font-size: 2rem; color: #ffb86c;"></i>
+                                <h4>BSC</h4>
+                                <p style="font-size: 0.8rem;">Base Station Controller</p>
+                            </div>
+                            <div class="term-card" style="text-align: center;">
+                                <i class="fas fa-random" style="font-size: 2rem; color: #ff79c6;"></i>
+                                <h4>MSC</h4>
+                                <p style="font-size: 0.8rem;">Mobile Switching Center</p>
+                            </div>
+                        </div>
+
+                        <div
+                            style="background: rgba(0,0,0,0.2); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 2rem;">
+                            <h4 style="margin-bottom: 1rem; color: var(--accent);">Hierarchy:</h4>
+                            <p>MS &rarr; BS &rarr; BSC &rarr; MSC &rarr; PSTN / Internet</p>
+                            <div style="direction: rtl; text-align: right; margin-top: 1rem; font-size: 0.95rem;">
+                                تليفونك (MS) بيكلم البرج (BS)، البرج بيكلم المتحكم (BSC)،
+                                والمتحكم بيبعت للمركز الرئيسي (MSC) اللي بيوصلك بالإنترنت أو بشبكة التليفونات الأرضي
+                                (PSTN).
+                            </div>
+                        </div>
+
+                        <!-- Expansion: Control vs Traffic Channels -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                            <div class="term-card" style="border-top: 3px solid #ff5555;">
+                                <h4 style="color: #ff5555;">Channels Used:</h4>
+                                <ul style="font-size: 0.9rem;">
+                                    <li><strong>Control Channels:</strong> For setup, management, and signaling.</li>
+                                    <li><strong>Traffic Channels:</strong> For the actual conversation/data.</li>
+                                    <li><strong>Forward:</strong> From Base Station to Mobile (Downlink).</li>
+                                    <li><strong>Reverse:</strong> From Mobile to Base Station (Uplink).</li>
+                                </ul>
+                            </div>
+                            <div
+                                style="background: rgba(255,255,255,0.02); padding: 1rem; border-radius: 12px; border: 1px solid var(--border);">
+                                <h4 style="color: var(--success); margin-bottom: 1rem;">Call Flow (Setup):</h4>
+                                <ol style="font-size: 0.85rem; padding-left: 1.2rem;">
+                                    <li>MS requests path setup.</li>
+                                    <li>BS assigns Frequency/Time Slot/Code.</li>
+                                    <li>Control info acknowledged.</li>
+                                    <li>Communication starts on Traffic channel.</li>
+                                </ol>
+                                <div
+                                    style="direction: rtl; text-align: right; margin-top: 10px; font-size: 0.8rem; opacity: 0.7;">
+                                    أي مكالمة بتبدأ على "قنوات التحكم" عشان ننظم الطريق، وبعد ما الاتفاق يتم، بننقل
+                                    على "قنوات الداتا" عشان نتكلم.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PRACTICE ZONE (QUIZ) -->
+            <section class="quiz-section">
+                <h2 style="text-align: center; color: var(--success); font-size: 2.2rem; margin-bottom: 3rem;">
+                    Practice Arena 🎯
+                </h2>
+
+                <div id="quiz-container">
+                    <div class="question-card" data-correct="2">
+                        <div class="question-text">1. What is the process of moving from one BS to another without
+                            connection loss?</div>
+                        <div class="options-container">
+                            <button class="option-btn" onclick="checkAnswer(this, 0)">A) Routing <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 1)">B) Switching
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 2)">C) Handoff <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 3)">D) Multiplexing
+                                <span></span></button>
+                        </div>
+                        <div class="explanation-box"></div>
+                    </div>
+
+                    <div class="question-card" data-correct="1">
+                        <div class="question-text">2. Using the same frequencies in distant cells to increase capacity
+                            is called?</div>
+                        <div class="options-container">
+                            <button class="option-btn" onclick="checkAnswer(this, 0)">A) Collision
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 1)">B) Frequency Reuse
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 2)">C) Frequency Shifting
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 3)">D) Attenuation
+                                <span></span></button>
+                        </div>
+                        <div class="explanation-box"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>

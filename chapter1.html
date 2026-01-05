@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 1: Network Fundamentals</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body><button class="menu-toggle" onclick="toggleSidebar()">? Menu</button>
+
+    <nav class="sidebar" id="sidebar">
+        <h2>Contents</h2>
+        <ul class="nav-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="chapter1.html" class="active">Ch 1: Fundamentals</a></li>
+            <li><a href="chapter2.html">Ch 2: Hardware</a></li>
+            <li><a href="chapter3.html">Ch 3: Delay & Time</a></li>
+            <li><a href="chapter4.html">Ch 4: Security</a></li>
+            <li><a href="chapter5.html">Ch 5: HTTP (App)</a></li>
+            <li><a href="chapter6.html">Ch 6: SMTP & DNS</a></li>
+            <li><a href="chapter7.html">Ch 7: Transport & UDP</a></li>
+            <li><a href="chapter8.html">Ch 8: RDT & TCP</a></li>
+            <li><a href="chapter9.html">Ch 9: Sheet Solutions</a></li>
+            <li><a href="chapter10.html">Ch 10: IP & Subnetting</a></li>
+            <li><a href="chapter11.html">Ch 11: Routing Algorithms</a></li>
+            <li><a href="chapter12.html">Ch 12: Wireless Part 1</a></li>
+            <li><a href="chapter13.html">Ch 13: Wireless Part 2</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="chapter-container">
+            <div class="chapter-header-block">
+                <div class="breadcrumb">Chapter 01</div>
+                <h1>Network Fundamentals</h1>
+            </div>
+
+            <!-- Hosts -->
+            <div class="content-card">
+                <h2>Hosts (End Systems)</h2>
+                <div class="diagram-box">
+                    <div class="diagram-node">Laptop (Host)</div>
+                    <div class="diagram-node">Phone (Host)</div>
+                    <div class="diagram-line"></div>
+                    <div class="diagram-arrow-down"></div>
+                    <div class="diagram-cloud">INTERNET</div>
+                    <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 1rem;">Hosts sit at the
+                        <strong>"Edge"</strong> of the network
+                    </div>
+                </div>
+
+                <p><span class="highlight-blue">Hosts</span> (also known as <span class="highlight">End Systems</span>)
+                    are devices connected to the network that run user applications like Web Browsers or Games. They are
+                    located at the <span class="highlight">"edge"</span> of the internet.</p>
+                <p><strong>Hosts are divided into two roles:</strong> <span class="highlight">Clients</span> (requesting
+                    data) and <span class="highlight">Servers</span> (serving data and storage).</p>
+
+                <div
+                    style="background: rgba(88, 166, 255, 0.1); padding: 1.5rem; border-radius: 8px; border-right: 4px solid var(--accent); text-align: right; direction: rtl; margin-top: 1rem;">
+                    <p>طب إيه هي دي؟ أو اسمها <strong>End system</strong> ليه؟ هقولك.. دي الأجهزة اللي الـ User بيتعامل
+                        معاها مباشرة زي الـ <span class="highlight-blue">Laptop</span> والـ <span
+                            class="highlight-blue">Phone</span>.</p>
+                    <p>البيانات بتبدأ عندها، أو بتنتهي عندها، عشان كده بنقول إنها موجودة على <span
+                            class="highlight">"أطراف"</span> الإنترنت.</p>
+                    <p>الـ Hosts ممكن تكون <strong>Client</strong> (زي موبايلك لما يطلب صفحة ويب) أو
+                        <strong>Server</strong> (زي خوادم فيسبوك اللي بتبعتلك الداتا).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Packet Switching -->
+            <div class="content-card">
+                <h2 style="color: var(--accent); border-bottom: 2px solid var(--border); padding-bottom: 0.5rem;">
+                    Packet Switching</h2>
+
+                <p style="margin-top: 1rem;">Application data is broken into smaller chunks called
+                    <strong>Packets</strong>. These packets travel through routers using a method called
+                    <strong>Store-and-Forward</strong>.
+                </p>
+
+                <!-- SVG Packet Switching -->
+                <div
+                    style="text-align: center; margin: 2rem 0; background: rgba(0,0,0,0.2); padding: 2rem; border-radius: 12px;">
+                    <svg viewBox="0 0 600 200" style="max-width: 100%; height: auto;">
+                        <!-- Host A -->
+                        <rect x="20" y="70" width="80" height="60" rx="5" fill="var(--accent)" />
+                        <text x="35" y="105" fill="#000" font-weight="bold" font-size="12">Host A</text>
+
+                        <!-- Router -->
+                        <circle cx="300" cy="100" r="40" fill="#444" stroke="var(--border)" stroke-width="2" />
+                        <text x="278" y="105" fill="#fff" font-weight="bold" font-size="12">Router</text>
+
+                        <!-- Host B -->
+                        <rect x="500" y="70" width="80" height="60" rx="5" fill="#50fa7b" />
+                        <text x="515" y="105" fill="#000" font-weight="bold" font-size="12">Host B</text>
+
+                        <!-- Links -->
+                        <line x1="100" y1="100" x2="260" y2="100" stroke="#8b949e" stroke-width="3"
+                            stroke-dasharray="8" />
+                        <line x1="340" y1="100" x2="500" y2="100" stroke="#8b949e" stroke-width="3" />
+
+                        <!-- Moving Packets -->
+                        <rect x="130" y="90" width="30" height="20" fill="#ff79c6" rx="3">
+                            <animate attributeName="x" from="100" to="260" dur="2s" repeatCount="indefinite" />
+                        </rect>
+                        <text x="140" y="85" fill="#ff79c6" font-size="10">Pkt</text>
+
+                        <!-- Queue in Router -->
+                        <rect x="270" y="75" width="20" height="15" fill="#ff79c6" opacity="0.6" />
+                        <rect x="290" y="75" width="20" height="15" fill="#ff79c6" opacity="0.3" />
+                        <text x="260" y="70" fill="#a9b1d6" font-size="9">Buffer/Queue</text>
+                    </svg>
+                    <p style="font-size: 0.9rem; color: #a9b1d6; margin-top: 1rem;">Packets move hop-by-hop. The router
+                        must receive the <strong>whole</strong> packet before forwarding it (Store-and-Forward).</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem;">
+                    <div class="term-card">
+                        <h4 style="color: var(--accent);">Store-and-Forward</h4>
+                        <p style="font-size: 0.9rem;">The switch must receive the entire packet before it can begin to
+                            transmit the first bit of the packet onto the outbound link.</p>
+                    </div>
+                    <div class="term-card">
+                        <h4 style="color: #ff5555;">Queuing & Loss</h4>
+                        <p style="font-size: 0.9rem;">If the link is busy, packets wait in a buffer. If the buffer is
+                            full, <strong>Packet Loss</strong> occurs.</p>
+                    </div>
+                </div>
+
+                <div
+                    style="background: rgba(80, 250, 123, 0.05); padding: 1.5rem; border-radius: 8px; border-right: 4px solid #50fa7b; text-align: right; direction: rtl; margin-top: 1.5rem;">
+                    <p>الداتا مابتمشيش حتة واحدة، هي بتتقسم لقطع صغيرة اسمها <strong>Packets</strong>.</p>
+                    <p>الراوتر بيشتغل بنظام <strong>Store-and-Forward</strong>: يعني لازم يستلم الباكت "كاملة" الأول،
+                        يتأكد إنها سليمة، وبعدين يبعتها للطريق اللي بعده.</p>
+                    <p>لو الراوتر مشغول بيبعت باكت تانية، الباكت الجديدة بتستنى في طابور (Queue).. ولو الطابور ده اتملى؟
+                        الباكت بتضيع وده اللي بنسميه <strong>Packet Loss</strong>.</p>
+                </div>
+            </div>
+
+            <!-- Network Layers stack -->
+            <div class="content-card">
+                <h2 style="color: #bd93f9; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem;">The
+                    5-Layer Model (Protocol Stack)</h2>
+                <p style="margin-top: 1rem;">To simplify network design, tasks are divided into 5 distinct layers. Each
+                    layer provides a service to the one above it.</p>
+
+                <!-- SVG 5-Layer Stack -->
+                <div style="text-align: center; margin: 2rem 0;">
+                    <svg viewBox="0 0 500 350" style="max-width: 100%; height: auto;">
+                        <!-- Layer 5 -->
+                        <rect x="100" y="10" width="300" height="50" fill="#ff79c6" rx="5" />
+                        <text x="180" y="42" fill="#000" font-weight="bold" font-size="16">5. Application</text>
+                        <text x="410" y="40" fill="#ff79c6" font-size="11">HTTP, DNS, SMTP</text>
+
+                        <!-- Layer 4 -->
+                        <rect x="100" y="70" width="300" height="50" fill="#bd93f9" rx="5" />
+                        <text x="190" y="102" fill="#000" font-weight="bold" font-size="16">4. Transport</text>
+                        <text x="410" y="100" fill="#bd93f9" font-size="11">TCP, UDP</text>
+
+                        <!-- Layer 3 -->
+                        <rect x="100" y="130" width="300" height="50" fill="#8be9fd" rx="5" />
+                        <text x="195" y="162" fill="#000" font-weight="bold" font-size="16">3. Network</text>
+                        <text x="410" y="160" fill="#8be9fd" font-size="11">IP, Routing</text>
+
+                        <!-- Layer 2 -->
+                        <rect x="100" y="190" width="300" height="50" fill="#50fa7b" rx="5" />
+                        <text x="215" y="222" fill="#000" font-weight="bold" font-size="16">2. Link</text>
+                        <text x="410" y="220" fill="#50fa7b" font-size="11">Ethernet, WiFi</text>
+
+                        <!-- Layer 1 -->
+                        <rect x="100" y="250" width="300" height="50" fill="#f1fa8c" rx="5" />
+                        <text x="200" y="282" fill="#000" font-weight="bold" font-size="16">1. Physical</text>
+                        <text x="410" y="280" fill="#f1fa8c" font-size="11">Bits on Wire</text>
+
+                        <!-- Arrows -->
+                        <path d="M 80 20 L 80 290" stroke="#fff" stroke-width="2" marker-end="url(#arrowhead)" />
+                        <text x="10" y="160" fill="#fff" font-size="12" transform="rotate(-90, 10, 160)">Data
+                            Flow</text>
+                    </svg>
+                </div>
+
+                <!-- Layer Details -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div style="padding: 1rem; border: 1px solid var(--border); border-radius: 8px;">
+                        <span style="color: #ff79c6; font-weight: bold;">Application:</span> Supports network apps
+                        (Browsers, Mail).
+                    </div>
+                    <div style="padding: 1rem; border: 1px solid var(--border); border-radius: 8px;">
+                        <span style="color: #bd93f9; font-weight: bold;">Transport:</span> Process-to-process data
+                        transfer (Reliability).
+                    </div>
+                    <div style="padding: 1rem; border: 1px solid var(--border); border-radius: 8px;">
+                        <span style="color: #8be9fd; font-weight: bold;">Network:</span> Routing packets from source to
+                        destination (IP).
+                    </div>
+                    <div style="padding: 1rem; border: 1px solid var(--border); border-radius: 8px;">
+                        <span style="color: #50fa7b; font-weight: bold;">Link:</span> Data transfer between neighboring
+                        network elements.
+                    </div>
+                    <div style="padding: 1rem; border: 1px solid var(--border); border-radius: 8px;">
+                        <span style="color: #f1fa8c; font-weight: bold;">Physical:</span> Carrying individual bits "on
+                        the wire".
+                    </div>
+                </div>
+
+                <div
+                    style="background: rgba(189, 147, 249, 0.05); padding: 1.5rem; border-radius: 8px; border-right: 4px solid #bd93f9; text-align: right; direction: rtl; margin-top: 1.5rem;">
+                    <p>عشان نسهل الدنيا! كل طبقة بتعمل وظيفة معينة وبتسلم اللي فوقيها. </p>
+                    <ul style="padding-right: 1.5rem;">
+                        <li><strong>Application:</strong> ده اللي إنت بتشوفه (زي المتصفح).</li>
+                        <li><strong>Transport:</strong> ده اللي بيتأكد إن الرسالة وصلت كاملة (TCP).</li>
+                        <li><strong>Network:</strong> ده الـ GPS بتاع الشبكة (بيحدد الطريق بالـ IP).</li>
+                        <li><strong>Link:</strong> ده اللي بيحرك الداتا بين جهازين جنب بعض.</li>
+                        <li><strong>Physical:</strong> دي الكهرباء أو الضوء اللي بيمشي في السلك (0 و 1).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PRACTICE ZONE (QUIZ) -->
+            <section class="quiz-section">
+                <h2 style="text-align: center; color: var(--success); font-size: 2.2rem; margin-bottom: 3rem;">
+                    Practice Arena 🎯
+                </h2>
+
+                <div id="quiz-container">
+                    <div class="question-card" data-correct="1">
+                        <div class="question-text">1. How many layers are in the standard OSI model?</div>
+                        <div class="options-container">
+                            <button class="option-btn" onclick="checkAnswer(this, 0)">A) 5 Layers <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 1)">B) 7 Layers <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 2)">C) 4 Layers <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 3)">D) 10 Layers
+                                <span></span></button>
+                        </div>
+                        <div class="explanation-box"></div>
+                    </div>
+
+                    <div class="question-card" data-correct="2">
+                        <div class="question-text">2. Which device is primarily used in Packet Switching to route data
+                            across the internet?</div>
+                        <div class="options-container">
+                            <button class="option-btn" onclick="checkAnswer(this, 0)">A) Hub <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 1)">B) Repeater <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 2)">C) Router <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 3)">D) Switch <span></span></button>
+                        </div>
+                        <div class="explanation-box"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>

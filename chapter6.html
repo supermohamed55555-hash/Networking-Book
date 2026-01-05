@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 6: SMTP & DNS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <button class="menu-toggle" onclick="toggleSidebar()">Menu</button>
+
+    <nav class="sidebar" id="sidebar">
+        <h2>Contents</h2>
+        <ul class="nav-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="chapter1.html">Ch 1: Fundamentals</a></li>
+            <li><a href="chapter2.html">Ch 2: Hardware</a></li>
+            <li><a href="chapter3.html">Ch 3: Delay & Time</a></li>
+            <li><a href="chapter4.html">Ch 4: Security</a></li>
+            <li><a href="chapter5.html">Ch 5: HTTP (App)</a></li>
+            <li><a href="chapter6.html">Ch 6: SMTP & DNS</a></li>
+            <li><a href="chapter7.html">Ch 7: Transport & UDP</a></li>
+            <li><a href="chapter8.html">Ch 8: RDT & TCP</a></li>
+            <li><a href="chapter9.html">Ch 9: Sheet Solutions</a></li>
+            <li><a href="chapter10.html">Ch 10: IP & Subnetting</a></li>
+            <li><a href="chapter11.html">Ch 11: Routing Algorithms</a></li>
+            <li><a href="chapter12.html">Ch 12: Wireless Part 1</a></li>
+            <li><a href="chapter13.html">Ch 13: Wireless Part 2</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="chapter-container">
+            <div class="chapter-header-block">
+                <div class="breadcrumb">Chapter 06</div>
+                <h1>SMTP & DNS (Week 6)</h1>
+            </div>
+
+            <!-- 1. E-mail System -->
+            <div class="content-card">
+                <h2>First: E-mail System</h2>
+                <h3>Components of E-mail System</h3>
+                <p>The email system consists of 3 main parts:</p>
+
+                <div class="diagram-box">
+                    <div
+                        style="display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                        <div class="diagram-node">User Agent (UA)</div>
+                        <div class="diagram-arrow-right">SMTP</div>
+                        <div class="diagram-node">Mail Server</div>
+                        <div class="diagram-arrow-right">SMTP</div>
+                        <div class="diagram-node">Mail Server</div>
+                        <div class="diagram-arrow-right">POP3/IMAP</div>
+                        <div class="diagram-node">User Agent (UA)</div>
+                    </div>
+                </div>
+
+                <ul style="list-style: none; padding: 0;">
+                    <li
+                        style="margin-bottom: 1.5rem; background: rgba(255, 255, 255, 0.05); padding: 1rem; border-radius: 8px;">
+                        <strong class="highlight-blue">1. User Agent (UA)</strong>
+                        <p style="text-align: right; direction: rtl; margin-top: 0.5rem;">يعني Mail Reader. كتابة،
+                            قراءة، تعديل الإيميلات.</p>
+                        <p>Examples: Gmail, Outlook.</p>
+                        <p style="text-align: right; direction: rtl; font-size: 0.9rem; color: var(--text-secondary);">
+                            الإيميلات مش بتتخزن على الجهاز، بتتخزن على السيرفر.</p>
+                    </li>
+                    <li
+                        style="margin-bottom: 1.5rem; background: rgba(255, 255, 255, 0.05); padding: 1rem; border-radius: 8px;">
+                        <strong class="highlight-blue">2. Mail Servers</strong>
+                        <p style="text-align: right; direction: rtl; margin-top: 0.5rem;">كل مستخدم له:</p>
+                        <ul style="text-align: right; direction: rtl; padding-right: 1.5rem;">
+                            <li><strong>Mailbox:</strong> الإيميلات الواردة.</li>
+                            <li><strong>Message Queue:</strong> الإيميلات اللي لسه هتتبعت.</li>
+                        </ul>
+                        <p style="text-align: right; direction: rtl;">السيرفرات بتكلم بعض باستخدام SMTP.</p>
+                    </li>
+                    <li
+                        style="margin-bottom: 1.5rem; background: rgba(255, 255, 255, 0.05); padding: 1rem; border-radius: 8px;">
+                        <strong class="highlight-blue">3. Mail Transfer Protocols</strong>
+                        <ul style="text-align: right; direction: rtl; padding-right: 1.5rem; margin-top: 0.5rem;">
+                            <li><span class="highlight">SMTP</span>: إرسال الإيميلات.</li>
+                            <li><span class="highlight">POP3 / IMAP</span>: استلام الإيميلات.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 2. SMTP -->
+            <div class="content-card">
+                <h2>SMTP (Simple Mail Transfer Protocol)</h2>
+                <p>Application Layer Protocol for sending emails.</p>
+                <div
+                    style="background: rgba(88, 166, 255, 0.1); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--accent); margin: 1rem 0;">
+                    <p><strong>RFC 5321</strong></p>
+                    <p>Uses <span class="highlight">TCP</span> on <strong>Port 25</strong>.</p>
+                </div>
+
+                <div style="text-align: right; direction: rtl;">
+                    <p><strong style="color: var(--accent);">Why TCP?</strong></p>
+                    <p>الإيميل لازم يوصل كامل ومن غير أخطاء (Reliability أهم من السرعة).</p>
+                </div>
+
+                <h3 style="margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">SMTP
+                    Transfer Phases (3 Phases)</h3>
+                <ol style="margin-top: 1rem; list-style-position: inside;">
+                    <li style="margin-bottom: 0.5rem;">
+                        <strong>SMTP Handshaking:</strong> Greeting between servers. (e.g., <code>HELO</code>,
+                        <code>250 Hello</code>)
+                    </li>
+                    <li style="margin-bottom: 0.5rem;">
+                        <strong>SMTP Message Transfer:</strong> Sending email content.
+                    </li>
+                    <li style="margin-bottom: 0.5rem;">
+                        <strong>SMTP Closure:</strong> Ending the connection.
+                    </li>
+                </ol>
+                <p
+                    style="text-align: right; direction: rtl; font-size: 0.9rem; color: var(--text-secondary); margin-top: 1rem;">
+                    <strong>SMTP شبيه HTTP:</strong> Commands & Responses, ASCII text, Status codes.
+                </p>
+            </div>
+
+            <!-- 3. SMTP vs HTTP -->
+            <div class="content-card">
+                <h2>SMTP vs HTTP</h2>
+                <div class="diagram-box">
+                    <table style="width: 100%; border-collapse: collapse; color: var(--text-primary);">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--border);">
+                                <th style="padding: 1rem; text-align: left;">Comparison</th>
+                                <th style="padding: 1rem; text-align: left; color: var(--accent);">SMTP</th>
+                                <th style="padding: 1rem; text-align: left; color: #ff7b72;">HTTP</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                <td style="padding: 1rem; text-align: right; direction: rtl;">الاستخدام</td>
+                                <td style="padding: 1rem;">Sending Email</td>
+                                <td style="padding: 1rem;">Web Pages</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                <td style="padding: 1rem;">Connection</td>
+                                <td style="padding: 1rem;">Mostly Persistent</td>
+                                <td style="padding: 1rem;">Persistent or Non</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                <td style="padding: 1rem;">Direction</td>
+                                <td style="padding: 1rem;"><span class="highlight">Push</span></td>
+                                <td style="padding: 1rem;"><span class="highlight">Pull</span></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 1rem;">Transport</td>
+                                <td style="padding: 1rem;">TCP</td>
+                                <td style="padding: 1rem;">TCP</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 4. DNS -->
+            <div class="content-card">
+                <h2>Second: DNS (Domain Name System)</h2>
+                <div
+                    style="background: rgba(255, 215, 0, 0.1); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                    <p style="color: #ffd700; font-weight: bold; margin-bottom: 0.5rem;">Why DNS?</p>
+                    <p style="text-align: right; direction: rtl;">الإنسان يتعامل مع Names. الشبكة تتعامل مع IP
+                        addresses.</p>
+                    <p
+                        style="font-family: monospace; text-align: center; margin-top: 1rem; background: rgba(0,0,0,0.3); padding: 0.5rem; border-radius: 4px;">
+                        www.google.com &rarr; 142.250.184.14
+                    </p>
+                </div>
+
+                <h3>DNS Components</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li
+                        style="margin-bottom: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: 8px;">
+                        <strong>1. Distributed Database:</strong>
+                        <p style="text-align: right; direction: rtl;">مليارات records. Reads أكثر بكتير من Writes. لازم
+                            يكون Fast جدًا (milliseconds).</p>
+                    </li>
+                    <li
+                        style="margin-bottom: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: 8px;">
+                        <strong>2. DNS Protocol:</strong>
+                        <p>Application Layer Protocol. Converts Name &rarr; IP.</p>
+                    </li>
+                </ul>
+
+                <h3 style="color: #ff7b72; margin-top: 2rem;">Why DNS is NOT centralized?</h3>
+                <ul style="color: #ff7b72; margin-bottom: 1rem;">
+                    <li>Single point of failure</li>
+                    <li>Huge Traffic</li>
+                    <li>Slow response</li>
+                    <li>Difficult Maintenance</li>
+                </ul>
+                <p style="color: var(--success); font-weight: bold;">Solution: Distributed & Hierarchical DNS</p>
+            </div>
+
+            <!-- 5. DNS Hierarchy -->
+            <div class="content-card">
+                <h2>DNS Hierarchy</h2>
+                <div class="diagram-box">
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+                        <div class="diagram-node" style="width: 200px;">Root DNS Servers</div>
+                        <div class="diagram-line" style="height: 20px;"></div>
+                        <div class="diagram-node" style="width: 200px;">TLD Servers</div>
+                        <div style="color: var(--text-secondary); font-size: 0.8rem;">(.com, .org, .edu, .eg)</div>
+                        <div class="diagram-line" style="height: 20px;"></div>
+                        <div class="diagram-node" style="width: 200px;">Authoritative DNS</div>
+                        <div style="color: var(--text-secondary); font-size: 0.8rem;">(Actual IP)</div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 1.5rem;">Local DNS Server</h3>
+                <p style="text-align: right; direction: rtl;">أول سيرفر الجهاز يكلمه (غالبًا تابع للـ ISP). يرد من Cache
+                    أو يسأل باقي DNS hierarchy.</p>
+            </div>
+
+            <!-- 6. DNS Queries & Caching -->
+            <div class="content-card">
+                <h2>DNS Queries & Caching</h2>
+
+                <div style="text-align: center; margin: 1.5rem 0;">
+                    <img src="dns-resolution-1.gif" alt="DNS Resolution Process"
+                        style="max-width: 100%; border-radius: 8px; border: 2px solid var(--border);">
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem;">Visualizing DNS
+                        Resolution</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                    <div style="padding: 1rem; border: 1px solid var(--border); border-radius: 8px;">
+                        <h3 style="color: var(--accent);">1. Iterative Query</h3>
+                        <p style="text-align: right; direction: rtl;">كل سيرفر يقول: "مش عارف… اسأل اللي بعدي".</p>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary);">Client visits servers step-by-step.
+                        </p>
+                    </div>
+                    <div style="padding: 1rem; border: 1px solid var(--border); border-radius: 8px;">
+                        <h3 style="color: var(--accent);">2. Recursive Query</h3>
+                        <p style="text-align: right; direction: rtl;">السيرفر المتصل به يقول: "سيبها عليا أنا".</p>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary);">Server does all the work.</p>
+                    </div>
+                </div>
+
+                <h3>DNS Caching</h3>
+                <p style="text-align: right; direction: rtl;">أي DNS server يحفظ الردود لتقليل Delay و Traffic.</p>
+                <p><strong>TTL (Time To Live):</strong> Cache validity period.</p>
+                <p style="color: #ff7b72; font-size: 0.9rem; text-align: right; direction: rtl;">ممكن يبقى Outdated
+                    شوية.</p>
+            </div>
+
+            <!-- 7. Review -->
+            <div class="content-card">
+                <h2>Exam Review Questions</h2>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+                        <strong style="color: var(--accent);">Q: Why SMTP uses TCP not UDP?</strong>
+                        <p>Reliability, No data loss, Email must arrive complete.</p>
+                    </li>
+                    <li style="margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+                        <strong style="color: var(--accent);">Q: DNS uses UDP, why?</strong>
+                        <p style="text-align: right; direction: rtl;">Queries صغيرة، Faster، Overhead أقل. (TCP uses
+                            only if response is large).</p>
+                    </li>
+                    <li style="margin-bottom: 1rem;">
+                        <strong style="color: var(--accent);">Q: Recursive vs Iterative?</strong>
+                        <p style="text-align: right; direction: rtl;">Recursive: Server completes the job. Iterative:
+                            Server refers to the next one.</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Summary Box -->
+            <div class="content-card" style="border: 1px solid var(--success); background: rgba(46, 160, 67, 0.05);">
+                <h2 style="color: var(--success); text-align: center;">Summary</h2>
+                <ul style="text-align: right; direction: rtl; font-size: 1.1rem; line-height: 1.8; list-style: none;">
+                    <li>SMTP = Sending Email (TCP port 25)</li>
+                    <li>DNS = Name &rarr; IP (UDP, Port 53)</li>
+                    <li>DNS is distributed & hierarchical</li>
+                    <li>Iterative = step by step | Recursive = server does all work</li>
+                    <li>Caching reduces delay</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- PRACTICE ZONE (QUIZ) -->
+        <section class="quiz-section">
+            <h2 style="text-align: center; color: var(--success); font-size: 2.2rem; margin-bottom: 3rem;">
+                Practice Arena 🎯
+            </h2>
+
+            <div id="quiz-container">
+                <div class="question-card" data-correct="0">
+                    <div class="question-text">1. DNS primary function is to translate ________ into ________.</div>
+                    <div class="options-container">
+                        <button class="option-btn" onclick="checkAnswer(this, 0)">A) Domain Names -> IP Addresses
+                            <span></span></button>
+                        <button class="option-btn" onclick="checkAnswer(this, 1)">B) IP Addresses -> MAC Addresses
+                            <span></span></button>
+                        <button class="option-btn" onclick="checkAnswer(this, 2)">C) Emails -> Web Pages
+                            <span></span></button>
+                        <button class="option-btn" onclick="checkAnswer(this, 3)">D) Binary -> Text
+                            <span></span></button>
+                    </div>
+                    <div class="explanation-box"></div>
+                </div>
+
+                <div class="question-card" data-correct="2">
+                    <div class="question-text">2. Which port number is traditionally used by SMTP for email
+                        transmission?</div>
+                    <div class="options-container">
+                        <button class="option-btn" onclick="checkAnswer(this, 0)">A) 80 <span></span></button>
+                        <button class="option-btn" onclick="checkAnswer(this, 1)">B) 53 <span></span></button>
+                        <button class="option-btn" onclick="checkAnswer(this, 2)">C) 25 <span></span></button>
+                        <button class="option-btn" onclick="checkAnswer(this, 3)">D) 443 <span></span></button>
+                    </div>
+                    <div class="explanation-box"></div>
+                </div>
+            </div>
+        </section>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>

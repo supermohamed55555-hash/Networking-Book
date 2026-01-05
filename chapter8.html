@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 8: Reliable Data Transfer & TCP</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body><button class="menu-toggle" onclick="toggleSidebar()">☰ Menu</button>
+
+    <nav class="sidebar" id="sidebar">
+        <h2>Contents</h2>
+        <ul class="nav-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="chapter1.html">Ch 1: Fundamentals</a></li>
+            <li><a href="chapter2.html">Ch 2: Hardware</a></li>
+            <li><a href="chapter3.html">Ch 3: Delay & Time</a></li>
+            <li><a href="chapter4.html">Ch 4: Security</a></li>
+            <li><a href="chapter5.html">Ch 5: HTTP (App)</a></li>
+            <li><a href="chapter6.html">Ch 6: SMTP & DNS</a></li>
+            <li><a href="chapter7.html">Ch 7: Transport & UDP</a></li>
+            <li><a href="chapter8.html" class="active">Ch 8: RDT & TCP</a></li>
+            <li><a href="chapter9.html">Ch 9: Sheet Solutions</a></li>
+            <li><a href="chapter10.html">Ch 10: IP & Subnetting</a></li>
+            <li><a href="chapter11.html">Ch 11: Routing Algorithms</a></li>
+            <li><a href="chapter12.html">Ch 12: Wireless Part 1</a></li>
+            <li><a href="chapter13.html">Ch 13: Wireless Part 2</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="chapter-container">
+            <div class="chapter-header-block">
+                <div class="breadcrumb">Chapter 08</div>
+                <h1>Reliable Data Transfer & TCP</h1>
+            </div>
+
+            <!-- 1. What is RDT? -->
+            <div class="content-card">
+                <h2>1. Reliable Data Transfer (RDT)</h2>
+                <p>Ensuring data reaches the receiver: <strong>Without Loss</strong>, <strong>Without
+                        Duplication</strong>, and <strong>In Order</strong>.</p>
+
+                <div
+                    style="background: rgba(88, 166, 255, 0.1); padding: 1.5rem; border-radius: 8px; border-right: 4px solid var(--accent); text-align: right; direction: rtl; margin-top: 1rem;">
+                    <p>الشبكات مش Perfect.. ممكن يحصل:</p>
+                    <ul style="list-style-type: none; padding: 0;">
+                        <li>Packet تتأخر</li>
+                        <li>Packet تتكرر</li>
+                        <li>Packet تتلخبط في الترتيب</li>
+                        <li>Packet تضيع أصلاً</li>
+                    </ul>
+                    <p>علشان كدة لازم نظام (RDT) يضمن إن البيانات توصل سليمة.</p>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                    <h3>Receiver Rules (القواعد الذهبية):</h3>
+                    <div style="text-align: right; direction: rtl; color: var(--text-secondary);">
+                        <p>1️⃣ يقبل الباكت لو هي اللي مستنيها (سليمة وبالترتيب).</p>
+                        <p>2️⃣ يبعت ACK = رقم "أول بايت ناقص" (مش رقم الباكت!).</p>
+                        <p>3️⃣ يرمي الـ Duplicate Packet (لو باكت وصلته قبل كدة).</p>
+                        <p>4️⃣ يرمي الـ Out-of-order Packet (لو Window = 1).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. TCP Segment Structure -->
+            <div class="content-card">
+                <h2>2. TCP Segment Structure</h2>
+                <p>The "Envelope" that carries your data.</p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                    <div class="term-card" style="border-left: 3px solid #ff7b72;">
+                        <h4>Source & Dest Port (32 bits)</h4>
+                        <p>Addresses for the sending and receiving applications (The "Door" number).</p>
+                    </div>
+                    <div class="term-card" style="border-left: 3px solid #79c0ff;">
+                        <h4>Sequence Number (32 bits)</h4>
+                        <p>Byte-stream number of the <strong>first data byte</strong> in the segment. (Counting Bytes,
+                            NOT packets!).</p>
+                    </div>
+                    <div class="term-card" style="border-left: 3px solid #d2a8ff;">
+                        <h4>ACK Number (32 bits)</h4>
+                        <p>Sequence number of the <strong>NEXT</strong> byte expected from the other side. (Cumulative).
+                        </p>
+                    </div>
+                    <div class="term-card" style="border-left: 3px solid var(--success);">
+                        <h4>Header Length</h4>
+                        <p>Length of the TCP header (Variable, min 20 bytes, max 60 bytes).</p>
+                    </div>
+                    <div class="term-card" style="border-left: 3px solid #ffd700;">
+                        <h4>Receive Window (rwnd)</h4>
+                        <p>Number of bytes receiver is willing to accept (Flow Control).</p>
+                    </div>
+                    <div class="term-card" style="border-left: 3px solid #f0f6fc;">
+                        <h4>Checksum</h4>
+                        <p>Error detection for header and data.</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                    <h3>TCP Flags (Bits):</h3>
+                    <ul style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; list-style: none;">
+                        <li><strong>SYN (S):</strong> Synchronize (Start Connection).</li>
+                        <li><strong>FIN (F):</strong> Finish (End Connection Gracefully).</li>
+                        <li><strong>RST (R):</strong> Reset (Abort Connection Forcefully).</li>
+                        <li><strong>ACK (A):</strong> Acknowledgment field is valid.</li>
+                        <li><strong>PSH (P):</strong> Push data to app immediately.</li>
+                        <li><strong>URG (U):</strong> Urgent data pointer is valid.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 3. Sequence Numbers & Window -->
+            <div class="content-card">
+                <h2>3. Sequence Numbers & The Window</h2>
+
+                <div
+                    style="background: rgba(255, 255, 255, 0.05); padding: 1rem; border-left: 4px solid #ffd700; margin: 1rem 0;">
+                    <strong>Golden Rule: Window = Amount of unacknowledged data allowed.</strong>
+                </div>
+
+                <div style="text-align: right; direction: rtl; color: var(--text-secondary);">
+                    <p>يعني إيه <strong>Window</strong>؟</p>
+                    <p>دي "كمية البيانات" اللي مسموح للـ Sender يبعتها من غير ما يوقف ويستنى ACK.</p>
+                    <p>لو Window = 1 ⬅️ يبعت باكت ويستنى، يبعت ويستنى (بطيء جداً).</p>
+                    <p>لو Window = 3 ⬅️ يبعت باكت 0، 1، 2 ورا بعض، وبعدين يستنى الـ ACK.</p>
+                </div>
+            </div>
+
+            <!-- 4. Retransmission Scenarios -->
+            <div class="content-card">
+                <h2>4. TCP Retransmission Scenarios</h2>
+
+                <div style="margin-bottom: 3rem;">
+                    <h3 style="color: #ff7b72;">1. TCP Sender Events (Simplified)</h3>
+                    <img src="ch8_tcp_sender_events.png" alt="TCP Sender Events"
+                        style="width: 100%; border-radius: 8px; margin-top: 0.5rem; border: 1px solid var(--border);">
+
+                    <div
+                        style="background: rgba(255, 255, 255, 0.03); padding: 1.5rem; border-radius: 8px; margin-top: 1rem;">
+                        <h4 style="margin-bottom: 0.5rem; color: var(--accent);">Diagram Analysis:</h4>
+                        <ul style="line-height: 1.8; color: var(--text-secondary);">
+                            <li><strong>Event 1 (Left): Data Received:</strong> The application sends data. TCP creates
+                                a segment with seq # = Byte stream number. It starts a <strong>Timer</strong> if not
+                                already running.</li>
+                            <li><strong>Event 2 (Top Right): Timeout:</strong> The timer runs out! TCP retransmits the
+                                <em>oldest unACKed segment</em> and restarts the timer. (This is the "Slow" path).
+                            </li>
+                            <li><strong>Event 3 (Bottom Right): ACK Received:</strong> A valid ACK arrives. TCP marks
+                                those packets as safe. If there are still packages in flight, it restarts the timer for
+                                them.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 3rem;">
+                    <h3 style="color: var(--accent);">2. Lost ACK Scenario</h3>
+                    <img src="ch8_retrans_lost_ack.png" alt="Lost ACK Scenario"
+                        style="width: 100%; border-radius: 8px; border: 1px solid var(--border);">
+
+                    <div
+                        style="background: rgba(255, 255, 255, 0.03); padding: 1.5rem; border-radius: 8px; margin-top: 1rem;">
+                        <h4 style="margin-bottom: 0.5rem; color: var(--accent);">What happened here?</h4>
+                        <div style="text-align: right; direction: rtl; color: var(--text-secondary);">
+                            <p>1️⃣ الـ Sender بعت بيانات (Seq=92).</p>
+                            <p>2️⃣ الـ Receiver استلمها وبعت ACK=100 (يعني مستني 100). </p>
+                            <p>3️⃣ <strong>المشكلة:</strong> الـ ACK ده ضاع في السكة (علامة الحمراء).</p>
+                            <p>4️⃣ الـ Sender ميعرفش إنها وصلت، فالـ Timer خلص (Timeout).</p>
+                            <p>5️⃣ الـ Sender بعت البيانات تاني (Retransmission).</p>
+                            <p>6️⃣ الـ Receiver ذكي: شافها "Duplicate" ورماها، بس بعت ACK=100 تاني عشان يطمن الـ Sender.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 3rem;">
+                    <h3 style="color: var(--success);">3. Cumulative ACK (Premature Timeout)</h3>
+                    <img src="ch8_retrans_cumulative.png" alt="Cumulative ACK"
+                        style="width: 100%; border-radius: 8px; border: 1px solid var(--border);">
+
+                    <div
+                        style="background: rgba(255, 255, 255, 0.03); padding: 1.5rem; border-radius: 8px; margin-top: 1rem;">
+                        <h4 style="margin-bottom: 0.5rem; color: var(--accent);">The Power of Cumulative ACK:</h4>
+                        <div style="text-align: right; direction: rtl; color: var(--text-secondary);">
+                            <p>1️⃣ هنا حصل مصيبة: الـ ACK=100 اتأخرت جداً (مش ضاعت، بس بطيئة).</p>
+                            <p>2️⃣ الـ Sender افتكرها ضاعت فبعت الداتا تاني (Seq=92).</p>
+                            <p>3️⃣ في نفس الوقت، كان بعت داتا جديدة (Seq=100) ووصلت.</p>
+                            <p>4️⃣ الـ Receiver لما استلم التانية، بعت <strong>ACK=120</strong>.</p>
+                            <p><strong>السحر هنا:</strong> لما ACK=120 وصل للـ Sender، هو فهم إن <strong>كل حاجة قبل
+                                    120 (بما فيها 100) وصلت تمام!</strong></p>
+                            <p>فمش محتاج يقلق على ACK 100 اللي ضاعت/تأخرت. دي فايدة الـ Cumulative ACK.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    style="margin-top: 2rem; padding: 1.5rem; background: rgba(88, 166, 255, 0.05); border-left: 4px solid #d2a8ff; border-radius: 8px;">
+                    <h3 style="color: #d2a8ff;">4. Fast Retransmit (Triple Duplicate ACKs)</h3>
+                    <img src="ch8_fast_retransmit.png" alt="Fast Retransmit"
+                        style="width: 100%; border-radius: 8px; margin-top: 1rem; border: 1px solid var(--border);">
+
+                    <div style="margin-top: 1rem;">
+                        <h4 style="margin-bottom: 0.5rem; color: var(--accent);">Detailed Analysis:</h4>
+                        <p>Notice the stream of arrows ("ACK=100") coming back?</p>
+                        <div
+                            style="text-align: right; direction: rtl; color: var(--text-secondary); margin-top: 0.5rem;">
+                            <p>1️⃣ الباكت اللي فيها Seq=100 ضاعت .</p>
+                            <p>2️⃣ لكن الباكتات اللي بعدها وصلت! (Seq=20, etc..).</p>
+                            <p>3️⃣ كل باكت توصل، الـ Receiver يبعت ACK يقول: "أنا لسه مستني 100" (ACK=100).</p>
+                            <p>4️⃣ الـ Sender جاله 3 رسايل ورا بعض بيقولوا "ACK 100".</p>
+                            <p>5️⃣ الـ Sender فهم الإشارة: "أكيد 100 وقعت، مش هستنى التايمر!".. وراح باعتها فوراً.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Connection Management -->
+            <div class="content-card">
+                <h2>5. Connection Management (3-Way Handshake)</h2>
+
+                <div style="display: flex; align-items: center; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                    <ol style="line-height: 2;">
+                        <li><strong>SYN:</strong> "Can I send data? (Seq=x)"</li>
+                        <li><strong>SYN-ACK:</strong> "Yes, I'm ready (Seq=y). I acknowledge x (ACK=x+1)."</li>
+                        <li><strong>ACK:</strong> "Great, I acknowledge y (ACK=y+1). Connection Established!"</li>
+                    </ol>
+                </div>
+
+                <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                    <h3>Closing Connection (FIN vs RST)</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div style="padding: 1rem; border: 1px solid var(--border); border-radius: 8px;">
+                            <strong style="color: var(--success);">FIN (Graceful)</strong>
+                            <p>"I'm done talking." -> Waits for ACK. Other side can still speak until they send their
+                                own FIN.</p>
+                            <p style="direction: rtl; text-align: right; color: var(--text-secondary);">زي: "أنا خلصت،
+                                أقفل؟" .. "تمام، سلام".</p>
+                        </div>
+                        <div style="padding: 1rem; border: 1px solid var(--border); border-radius: 8px;">
+                            <strong style="color: #ff7b72;">RST (Forceful)</strong>
+                            <p>"Terminate NOW!" -> Immediate abort. Used for errors or crashes.</p>
+                            <p style="direction: rtl; text-align: right; color: var(--text-secondary);">زي: قفل السكة في
+                                وشك فجأة </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Flow vs Congestion Control -->
+            <div class="content-card">
+                <h2>6. Flow Control vs Congestion Control</h2>
+                <img src="ch8_flow_congestion.png" alt="Flow and Congestion Control"
+                    style="width: 100%; border-radius: 8px; margin-bottom: 1rem; border: 1px solid var(--border);">
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div style="padding: 1rem; border: 1px solid var(--border); border-radius: 8px;">
+                        <strong style="color: var(--accent);">Flow Control (rwnd)</strong>
+                        <p>Protects the <strong>Receiver</strong>.</p>
+                        <p>"Don't overwhelm ME."</p>
+                        <p style="direction: rtl; text-align: right; color: var(--text-secondary);">عشان الـ Buffer بتاع
+                            الريسيفر ما يتمليش.</p>
+                    </div>
+                    <div style="padding: 1rem; border: 1px solid var(--border); border-radius: 8px;">
+                        <strong style="color: #ff7b72;">Congestion Control (cwnd)</strong>
+                        <p>Protects the <strong>Network</strong>.</p>
+                        <p>"Don't overwhelm the ROUTERS."</p>
+                        <p style="direction: rtl; text-align: right; color: var(--text-secondary);">عشان الطريق نفسه ما
+                            يقفش (زحمة المرور).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRACTICE ZONE (QUIZ) -->
+            <section class="quiz-section">
+                <h2 style="text-align: center; color: var(--success); font-size: 2.2rem; margin-bottom: 3rem;">
+                    Practice Arena 🎯
+                </h2>
+
+                <div id="quiz-container">
+                    <div class="question-card" data-correct="1">
+                        <div class="question-text">1. TCP establishes a reliable connection using which mechanism?</div>
+                        <div class="options-container">
+                            <button class="option-btn" onclick="checkAnswer(this, 0)">A) Best-effort Attempt
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 1)">B) 3-Way Handshake
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 2)">C) Direct Tunneling
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 3)">D) Automatic Frequency Selection
+                                <span></span></button>
+                        </div>
+                        <div class="explanation-box"></div>
+                    </div>
+
+                    <div class="question-card" data-correct="2">
+                        <div class="question-text">2. Which mechanism prevents a fast sender from overwhelming a slow
+                            receiver?</div>
+                        <div class="options-container">
+                            <button class="option-btn" onclick="checkAnswer(this, 0)">A) Congestion Control
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 1)">B) Error Detection
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 2)">C) Flow Control
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 3)">D) Multiplexing
+                                <span></span></button>
+                        </div>
+                        <div class="explanation-box"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>

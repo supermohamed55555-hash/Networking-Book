@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch 11: Routing Algorithms - Computer Networks</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <button class="menu-toggle" onclick="toggleSidebar()">☰ Menu</button>
+
+    <nav class="sidebar" id="sidebar">
+        <h2>Contents</h2>
+        <ul class="nav-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="chapter1.html">Ch 1: Fundamentals</a></li>
+            <li><a href="chapter2.html">Ch 2: Hardware</a></li>
+            <li><a href="chapter3.html">Ch 3: Delay & Time</a></li>
+            <li><a href="chapter4.html">Ch 4: Security</a></li>
+            <li><a href="chapter5.html">Ch 5: HTTP (App)</a></li>
+            <li><a href="chapter6.html">Ch 6: SMTP & DNS</a></li>
+            <li><a href="chapter7.html">Ch 7: Transport & UDP</a></li>
+            <li><a href="chapter8.html">Ch 8: RDT & TCP</a></li>
+            <li><a href="chapter9.html">Ch 9: Sheet Solutions</a></li>
+            <li><a href="chapter10.html">Ch 10: IP & Subnetting</a></li>
+            <li><a href="chapter11.html" class="active">Ch 11: Routing Algorithms</a></li>
+            <li><a href="chapter12.html">Ch 12: Wireless Part 1</a></li>
+            <li><a href="chapter13.html">Ch 13: Wireless Part 2</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="chapter-container">
+            <div class="chapter-header-block">
+                <div class="breadcrumb">Chapter 11</div>
+                <h1>Routing Algorithms</h1>
+                <p>The brain of the Network Layer: How routers decide the best path for your data.</p>
+            </div>
+
+            <!-- SECTION 1: Forwarding vs Routing -->
+            <section style="margin-bottom: 5rem;">
+                Forwarding vs. Routing</h2>
+
+                <div class="content-card">
+                    <p
+                        style="margin-bottom: 2rem; font-size: 1.1rem; color: var(--text-secondary); text-align: center;">
+                        A router has two primary jobs that work at different scales and speeds.
+                    </p>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                        <!-- Forwarding -->
+                        <div class="term-card" style="border-top: 4px solid var(--success);">
+                            <h3 style="color: var(--success); margin-bottom: 1rem;"><i class="fas fa-arrow-right"></i>
+                                Forwarding</h3>
+                            <ul style="list-style: none; padding: 0;">
+                                <li><strong>Action:</strong> Move packet from input link to output link.</li>
+                                <li><strong>Scale:</strong> Purely local computation.</li>
+                                <li><strong>Speed:</strong> Must be <strong>very fast</strong> (nanoseconds).</li>
+                            </ul>
+                            <div
+                                style="direction: rtl; text-align: right; margin-top: 1rem; font-size: 0.9rem; opacity: 0.8; border-top: 1px solid var(--border); padding-top: 10px;">
+                                التمرير (Forwarding): عملية محلية وسريعة جداً، الراوتر بياخد الباكت
+                                من بورت الدخول يوديه لبورت الخروج.
+                            </div>
+                        </div>
+
+                        <!-- Routing -->
+                        <div class="term-card" style="border-top: 4px solid var(--accent);">
+                            <h3 style="color: var(--accent); margin-bottom: 1rem;"><i class="fas fa-route"></i> Routing
+                            </h3>
+                            <ul style="list-style: none; padding: 0;">
+                                <li><strong>Action:</strong> Determine the end-to-end path.</li>
+                                <li><strong>Scale:</strong> Global decisions (Network-wide).</li>
+                                <li><strong>Speed:</strong> Slower (important when topology changes).</li>
+                            </ul>
+                            <div
+                                style="direction: rtl; text-align: right; margin-top: 1rem; font-size: 0.9rem; opacity: 0.8; border-top: 1px solid var(--border); padding-top: 10px;">
+                                التوجيه (Routing): عملية عالمية بتحسب أحسن طريق من المصدر للهدف،
+                                وبتحتاج وقت أكتر.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: Graph Abstraction -->
+            <section style="margin-bottom: 5rem;">
+                Routing as a Graph Problem</h2>
+
+                <div class="content-card">
+                    <p style="margin-bottom: 2rem;">To solve routing, we model the network as a <strong>Graph (G = V,
+                            E)</strong>.</p>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;">
+                        <div
+                            style="background: rgba(255,255,255,0.02); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border);">
+                            <ul style="list-style: none; padding: 0; line-height: 2;">
+                                <li><i class="fas fa-circle color-accent"></i> <strong>Nodes (V):</strong> Represent
+                                    Routers.</li>
+                                <li><i class="fas fa-project-diagram color-success"></i> <strong>Edges (E):</strong>
+                                    Represent Physical Links.</li>
+                                <li><i class="fas fa-dollar-sign color-warning"></i> <strong>Cost (c):</strong> Delay,
+                                    $, or congestion level.</li>
+                            </ul>
+                            <div
+                                style="margin-top: 1.5rem; padding: 1rem; background: rgba(88, 166, 255, 0.1); border-radius: 8px;">
+                                <strong style="color: var(--accent);">Goal:</strong> Find a "good" path (minimum cost).
+                            </div>
+                        </div>
+
+                        <!-- Graph Visualization Placeholder (SVG) -->
+                        <div style="text-align: center;">
+                            <svg viewBox="0 0 400 200"
+                                style="max-width: 100%; height: auto; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                <circle cx="50" cy="100" r="15" fill="var(--accent)" stroke="#fff" /> <text x="45"
+                                    y="105" fill="#000" font-weight="bold">A</text>
+                                <circle cx="150" cy="50" r="15" fill="var(--accent)" stroke="#fff" /> <text x="145"
+                                    y="55" fill="#000" font-weight="bold">B</text>
+                                <circle cx="150" cy="150" r="15" fill="var(--accent)" stroke="#fff" /> <text x="145"
+                                    y="155" fill="#000" font-weight="bold">C</text>
+                                <circle cx="300" cy="100" r="15" fill="var(--accent)" stroke="#fff" /> <text x="295"
+                                    y="105" fill="#000" font-weight="bold">D</text>
+
+                                <line x1="65" y1="90" x2="135" y2="55" stroke="#fff" stroke-width="2" /> <text x="100"
+                                    y="65" fill="#50fa7b">cost=2</text>
+                                <line x1="65" y1="110" x2="135" y2="145" stroke="#fff" stroke-width="2" /> <text x="100"
+                                    y="145" fill="#50fa7b">cost=5</text>
+                                <line x1="165" y1="55" x2="285" y2="90" stroke="#fff" stroke-width="2" /> <text x="230"
+                                    y="65" fill="#50fa7b">cost=1</text>
+                                <line x1="165" y1="145" x2="285" y2="110" stroke="#fff" stroke-width="2" /> <text
+                                    x="230" y="145" fill="#50fa7b">cost=3</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div style="direction: rtl; text-align: right; margin-top: 2rem; color: var(--text-secondary);">
+                        بنمثل الشبكة كأنها خريطة (Graph). الدوائر هي الراوترات، والخطوط
+                        هي الكابلات. كل خط عليه "تكلفة" (Cost) ممكن تكون وقت أو فلوس، وهدفنا نلاقي أرخص طريق.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Link State (Dijkstra) -->
+            <section style="margin-bottom: 5rem;">
+                Link State: Dijkstra's Algorithm</h2>
+
+                <div class="content-card">
+                    <p style="margin-bottom: 2rem;"><strong>Link State</strong> algorithms require every router to know
+                        the <strong>entire network topology</strong> via "Link State Broadcast".</p>
+
+                    <div
+                        style="background: rgba(255,121,198,0.05); padding: 2rem; border-radius: 12px; border: 1px solid #ff79c6; margin-bottom: 2rem;">
+                        <h4 style="color: #ff79c6; margin-bottom: 1rem;">Key Notation:</h4>
+                        <ul
+                            style="list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <li><code>c(i,j)</code>: Cost from node i to j.</li>
+                            <li><code>D(v)</code>: Current cost of path to destination v.</li>
+                            <li><code>p(v)</code>: Predecessor (the node before v).</li>
+                            <li><code>N</code>: Set of nodes whose least cost is known.</li>
+                        </ul>
+                    </div>
+
+                    <div
+                        style="background: rgba(0,0,0,0.2); padding: 2rem; border-radius: 12px; border: 1px solid var(--border);">
+                        <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Algorithm Steps (Simplified)</h3>
+                        <ol style="line-height: 2;">
+                            <li><strong>Initial:</strong> Start with the source. Neighbors get their actual cost, others
+                                get &infin; (infinity).</li>
+                            <li><strong>Find Minimum:</strong> Look for the node <em>w</em> not in <code>N</code> with
+                                the smallest <code>D(w)</code>.</li>
+                            <li><strong>Update:</strong> For all neighbors of <em>w</em>, update their costs if going
+                                through <em>w</em> is cheaper.</li>
+                            <li><strong>Repeat:</strong> Until all nodes are in <code>N</code>.</li>
+                        </ol>
+                    </div>
+
+                    <div
+                        style="direction: rtl; text-align: right; margin-top: 2rem; padding: 1.2rem; background: rgba(255,255,255,0.03); border-radius: 8px; border-right: 4px solid #ff79c6;">
+                        خوارزمية ديكسترا (Dijkstra) بتخلي كل راوتر يحسب أقصر طريق لكل
+                        الراوترات التانية بناءً على "خريطة كاملة" عنده للشبكة. بتشتغل بنظام التكرار لحد ما تضمن إنها لقت
+                        أحسن طريق لكل نقطة.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: Distance Vector -->
+            <section style="margin-bottom: 5rem;">
+                Distance Vector Algorithm</h2>
+
+                <div class="content-card">
+                    <p style="margin-bottom: 2rem;">Unlike Dijkstra, this is <strong>Distributed</strong> and
+                        <strong>Iterative</strong>. Routers only talk to their <strong>neighbors</strong>.
+                    </p>
+
+                    <div
+                        style="background: rgba(80, 250, 123, 0.1); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--success); margin-bottom: 2rem;">
+                        <h4 style="color: var(--success); margin-bottom: 1rem;">Bellman-Ford Equation (The Logic):</h4>
+                        <div
+                            style="font-size: 1.5rem; text-align: center; font-family: 'Courier New', Courier, monospace; margin: 1.5rem 0;">
+                            D<sup>X</sup>(Y,Z) = c(X,Z) + min<sub>w</sub> { D<sup>Z</sup>(Y,w) }
+                        </div>
+                        <p style="font-size: 0.9rem; text-align: center; opacity: 0.8;">Cost from X to Y via neighbor Z
+                            = (Cost to Z) + (Best cost from Z to Y).</p>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div>
+                            <h4 style="color: var(--accent);">Key Characteristics:</h4>
+                            <ul>
+                                <li><strong>Iterative:</strong> Self-terminating (stops when no more info).</li>
+                                <li><strong>Asynchronous:</strong> Neighbors don't need to be in lock-step.</li>
+                                <li><strong>Distributed:</strong> Each node calculates its own table.</li>
+                            </ul>
+                        </div>
+                        <div
+                            style="direction: rtl; text-align: right; background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: 12px;">
+                            <h4 style="color: var(--success);">شرح الـ Distance Vector:</h4>
+                            <p>الراوتر هنا "عمي" شوية، مش شايف الخريطة كلها. هو بس بيسأل جيرانه: "إنتو بتوصلوا لـ (أ) في
+                                قد إيه؟". وبناءً على ردهم بيحسب أحسن طريق لنفسه. ميزته إنه بسيط وبيستجيب للتغييرات بسرعة
+                                بين الجيران.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PRACTICE ZONE (QUIZ) -->
+            <section class="quiz-section">
+                <h2 style="text-align: center; color: var(--success); font-size: 2.2rem; margin-bottom: 3rem;">
+                    Practice Arena 🎯
+                </h2>
+
+                <div id="quiz-container">
+                    <div class="question-card" data-correct="1">
+                        <div class="question-text">1. Dijkstra's algorithm is the core of which type of routing
+                            approach?</div>
+                        <div class="options-container">
+                            <button class="option-btn" onclick="checkAnswer(this, 0)">A) Distance Vector
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 1)">B) Link State
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 2)">C) Static Routing
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 3)">D) Flooding <span></span></button>
+                        </div>
+                        <div class="explanation-box"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch 13: Wireless Part 2 - Computer Networks</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <button class="menu-toggle" onclick="toggleSidebar()">☰ Menu</button>
+
+    <nav class="sidebar" id="sidebar">
+        <h2>Contents</h2>
+        <ul class="nav-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="chapter1.html">Ch 1: Fundamentals</a></li>
+            <li><a href="chapter2.html">Ch 2: Hardware</a></li>
+            <li><a href="chapter3.html">Ch 3: Delay & Time</a></li>
+            <li><a href="chapter4.html">Ch 4: Security</a></li>
+            <li><a href="chapter5.html">Ch 5: HTTP (App)</a></li>
+            <li><a href="chapter6.html">Ch 6: SMTP & DNS</a></li>
+            <li><a href="chapter7.html">Ch 7: Transport & UDP</a></li>
+            <li><a href="chapter8.html">Ch 8: RDT & TCP</a></li>
+            <li><a href="chapter9.html">Ch 9: Sheet Solutions</a></li>
+            <li><a href="chapter10.html">Ch 10: IP & Subnetting</a></li>
+            <li><a href="chapter11.html">Ch 11: Routing Algorithms</a></li>
+            <li><a href="chapter12.html">Ch 12: Wireless Part 1</a></li>
+            <li><a href="chapter13.html" class="active">Ch 13: Wireless Part 2</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="chapter-container">
+            <div class="chapter-header-block">
+                <div class="breadcrumb">Chapter 13 (Week 14)</div>
+                <h1>Wireless Networks & Mobility (Part 2)</h1>
+                <p>Advanced concepts in wireless architecture, Ad-hoc networks, and cellular design mathematics.</p>
+            </div>
+
+            <!-- SECTION 1: Infrastructure vs Ad-hoc -->
+            <section style="margin-bottom: 5rem;">
+                <h2
+                    style="text-align: center; color: var(--accent); font-size: 2.2rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border); padding-bottom: 1rem;">
+                    Wireless Network Modes
+                </h2>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+                    <!-- Infrastructure Mode -->
+                    <div class="content-card" style="border-top: 4px solid var(--accent);">
+                        <h3 style="color: var(--accent); margin-bottom: 1rem;">1. Infrastructure Mode</h3>
+                        <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">
+                            Stations communicate through a central point called an <strong>Access Point (AP)</strong> or
+                            <strong>Base Station (BS)</strong>.
+                        </p>
+
+                        <div
+                            style="text-align: center; background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                            <svg viewBox="0 0 300 150" style="width: 100%; max-width: 250px;">
+                                <!-- AP -->
+                                <line x1="150" y1="130" x2="150" y2="70" stroke="var(--accent)" stroke-width="4" />
+                                <circle cx="150" cy="60" r="10" fill="var(--accent)" />
+                                <text x="135" y="50" fill="var(--accent)" font-style="bold" font-size="10">AP/BS</text>
+                                <!-- Connections -->
+                                <path d="M 150 70 L 100 120" stroke="var(--text-secondary)" stroke-dasharray="4" />
+                                <path d="M 150 70 L 200 120" stroke="var(--text-secondary)" stroke-dasharray="4" />
+                                <!-- Devices -->
+                                <rect x="80" y="120" width="40" height="25" rx="3" fill="#444" />
+                                <rect x="180" y="120" width="40" height="25" rx="3" fill="#444" />
+                            </svg>
+                        </div>
+
+                        <div
+                            style="direction: rtl; text-align: right; background: rgba(255,255,255,0.03); padding: 1.2rem; border-radius: 8px; border-right: 4px solid var(--accent);">
+                            <strong>الوضع البنيوي (Infrastructure):</strong> الأجهزة بتكلم بعض عن طريق "نقطة وصول"
+                            (Access Point) زي الراوتر اللي في البيت. مفيش جهاز بيكلم التاني مباشرة، لازم الترافيك يمر
+                            بالـ AP.
+                        </div>
+                    </div>
+
+                    <!-- Ad-hoc Mode -->
+                    <div class="content-card" style="border-top: 4px solid var(--success);">
+                        <h3 style="color: var(--success); margin-bottom: 1rem;">2. Ad-hoc Mode</h3>
+                        <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">
+                            Stations communicate directly with each other (Peer-to-Peer) without any fixed
+                            infrastructure.
+                        </p>
+
+                        <div
+                            style="text-align: center; background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                            <svg viewBox="0 0 300 150" style="width: 100%; max-width: 250px;">
+                                <!-- Devices -->
+                                <circle cx="80" cy="110" r="8" fill="var(--success)" />
+                                <circle cx="150" cy="50" r="8" fill="var(--success)" />
+                                <circle cx="220" cy="110" r="8" fill="var(--success)" />
+                                <!-- Mesh Connections -->
+                                <line x1="80" y1="110" x2="150" y2="50" stroke="var(--success)" stroke-dasharray="2" />
+                                <line x1="150" y1="50" x2="220" y2="110" stroke="var(--success)" stroke-dasharray="2" />
+                                <line x1="80" y1="110" x2="220" y2="110" stroke="var(--success)" stroke-dasharray="2" />
+                                <text x="110" y="140" fill="var(--success)" font-size="10">Ad-hoc Mesh</text>
+                            </svg>
+                        </div>
+
+                        <div
+                            style="direction: rtl; text-align: right; background: rgba(255,255,255,0.03); padding: 1.2rem; border-radius: 8px; border-right: 4px solid var(--success);">
+                            <strong>وضع الـ Ad-hoc:</strong> الأجهزة بتكلم بعض "وش لوش" بدون وسيط. مفيش راوتر مركزي، وكل
+                            جهاز ممكن ينقل الداتا لأجهزة تانية (Forwarding).
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: Ad-hoc Properties -->
+            <section style="margin-bottom: 5rem;">
+                <div class="content-card" style="border-left: 5px solid #ff79c6;">
+                    <h2 style="color: #ff79c6; margin-bottom: 1.5rem;">Key Properties of Ad-hoc Networks</h2>
+                    <p style="margin-bottom: 2rem;">Ad-hoc networks are dynamic and decentralized by nature. They are
+                        often called MANETs (Mobile Ad-hoc Networks).</p>
+
+                    <ul
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; list-style: none; padding: 0;">
+                        <li class="term-card" style="border-left: 3px solid #ff79c6;">
+                            <strong>No Base Station:</strong> No need for expensive infrastructure.
+                        </li>
+                        <li class="term-card" style="border-left: 3px solid #ff79c6;">
+                            <strong>Self-Configuring:</strong> Nodes discover each other automatically.
+                        </li>
+                        <li class="term-card" style="border-left: 3px solid #ff79c6;">
+                            <strong>Multi-hop Routing:</strong> Packets travel through intermediate nodes to reach
+                            destination.
+                        </li>
+                        <li class="term-card" style="border-left: 3px solid #ff79c6;">
+                            <strong>Dynamic Topology:</strong> Routes change as nodes move.
+                        </li>
+                    </ul>
+
+                    <div
+                        style="direction: rtl; text-align: right; margin-top: 2rem; padding: 1.5rem; background: rgba(255,121,198,0.05); border-radius: 12px; border-right: 4px solid #ff79c6;">
+                        <strong>التوجيه في الـ Ad-hoc:</strong> بما إن مفيش راوتر مركزي، الأجهزة بتستخدم بروتوكولات خاصة
+                        زي (AODV) أو (DSR) عشان تكتشف الطريق. لو جهاز "أ" عايز يكلم "ج"، بيبعت طلب لكل اللي حوله، والطلب
+                        ده بيفضل يتنقل لحد ما يوصل لـ "ج" ويرجع بالرد.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: Summary Table -->
+            <section style="margin-bottom: 5rem;">
+                <h2
+                    style="text-align: center; color: var(--success); font-size: 2rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border); padding-bottom: 1rem;">
+                    Comparison Summary
+                </h2>
+
+                <div class="content-card" style="padding: 0; overflow: hidden; border: 1px solid var(--border);">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                        <thead style="background: rgba(255,255,255,0.05);">
+                            <tr>
+                                <th style="padding: 1rem; border-bottom: 1px solid var(--border);">Feature</th>
+                                <th
+                                    style="padding: 1rem; border-bottom: 1px solid var(--border); color: var(--accent);">
+                                    Infrastructure</th>
+                                <th
+                                    style="padding: 1rem; border-bottom: 1px solid var(--border); color: var(--success);">
+                                    Ad-hoc</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 1rem; border-bottom: 1px solid var(--border);">Central Controller
+                                </td>
+                                <td style="padding: 1rem; border-bottom: 1px solid var(--border);">Yes (AP/BS)</td>
+                                <td style="padding: 1rem; border-bottom: 1px solid var(--border);">No (Distributed)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 1rem; border-bottom: 1px solid var(--border);">Complexity</td>
+                                <td style="padding: 1rem; border-bottom: 1px solid var(--border);">Lower for End-nodes
+                                </td>
+                                <td style="padding: 1rem; border-bottom: 1px solid var(--border);">Higher (Nodes must
+                                    route)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 1rem; border-bottom: 1px solid var(--border);">Setup Time</td>
+                                <td style="padding: 1rem; border-bottom: 1px solid var(--border);">Fixed / Permanent
+                                </td>
+                                <td style="padding: 1rem; border-bottom: 1px solid var(--border);">Instant / On-demand
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Cellular Design & Frequency Reuse Cluster -->
+            <section style="margin-bottom: 5rem;">
+                <h2
+                    style="text-align: center; color: #f1fa8c; font-size: 2.2rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border); padding-bottom: 1rem;">
+                    Cellular Design Mathematics
+                </h2>
+
+                <div class="content-card">
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; align-items: center;">
+                        <div>
+                            <h3 style="color: #f1fa8c;">The Frequency Reuse Cluster (N)</h3>
+                            <p style="margin-bottom: 1.2rem;">To avoid interference, we don't use the same frequency in
+                                adjacent cells. We group cells into a <strong>Cluster</strong> of size
+                                <strong>N</strong>.
+                            </p>
+
+                            <div
+                                style="background: rgba(0,0,0,0.3); padding: 1.2rem; border-radius: 8px; font-family: monospace; border: 1px solid var(--border); margin-bottom: 1.5rem;">
+                                N = i<sup>2</sup> + i &bull; j + j<sup>2</sup>
+                                <br>
+                                <span style="font-size: 0.9rem; color: var(--text-secondary);">(Where i, j are
+                                    non-negative integers)</span>
+                            </div>
+
+                            <p><strong>Common Cluster Sizes:</strong> 1, 3, 4, 7, 9, 12, 13...</p>
+
+                            <div
+                                style="background: rgba(200,200,200,0.05); padding: 1.2rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid #f1fa8c;">
+                                <strong>Reuse Distance (D):</strong> The distance between centers of two cells using the
+                                same frequency.
+                                <br>
+                                <span style="font-weight: bold; color: #f1fa8c;">D / R = &radic;(3N)</span>
+                                <br>
+                                <span style="font-size: 0.8rem;">(R = Cell Radius)</span>
+                            </div>
+                        </div>
+
+                        <!-- SVG Hexagon Cluster -->
+                        <div style="text-align: center;">
+                            <svg viewBox="0 0 300 300" style="width: 100%; max-width: 300px;">
+                                <!-- Simple Cluster for N=4 -->
+                                <defs>
+                                    <polygon id="hex" points="30,0 60,17 60,51 30,68 0,51 0,17" />
+                                </defs>
+                                <!-- Cluster Nodes -->
+                                <use href="#hex" x="120" y="80" fill="rgba(80,250,123,0.1)" stroke="#50fa7b" />
+                                <!-- 1 -->
+                                <text x="145" y="118" fill="#50fa7b" font-weight="bold">1</text>
+
+                                <use href="#hex" x="150" y="30" fill="rgba(139,233,253,0.1)" stroke="#8be9fd" />
+                                <!-- 2 -->
+                                <text x="175" y="68" fill="#8be9fd" font-weight="bold">2</text>
+
+                                <use href="#hex" x="180" y="80" fill="rgba(255,121,198,0.1)" stroke="#ff79c6" />
+                                <!-- 3 -->
+                                <text x="205" y="118" fill="#ff79c6" font-weight="bold">3</text>
+
+                                <use href="#hex" x="150" y="130" fill="rgba(255,184,108,0.1)" stroke="#ffb86c" />
+                                <!-- 4 -->
+                                <text x="175" y="168" fill="#ffb86c" font-weight="bold">4</text>
+
+                                <!-- Distance Arrow -->
+                                <path d="M 150 114 L 30 114" stroke="#f1fa8c" stroke-width="2"
+                                    marker-end="url(#arrow)" />
+                                <text x="60" y="135" fill="#f1fa8c" font-size="12">Distance D</text>
+
+                                <path d="M 150 114 L 180 131" stroke="#f1fa8c" stroke-width="2" />
+                                <text x="145" y="145" fill="#f1fa8c" font-size="12">R</text>
+
+                                <text x="0" y="280" fill="#a9b1d6" font-size="10">Cluster of N=4 Cells</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div
+                        style="direction: rtl; text-align: right; margin-top: 2rem; background: rgba(241,250,140,0.03); padding: 1.5rem; border-radius: 12px; border-right: 4px solid #f1fa8c;">
+                        <strong>حسابات الخلايا:</strong> عشان الشبكات متتداخلش مع بعضها، بنقسم المنطقة لخلايا
+                        (Hexagons). الخلايا اللي ليها نفس التردد لازم تكون بعيدة عن بعض بمسافة (D). الـ (N) هو عدد
+                        الخلايا في الـ Cluster اللي بنقسم عليهم الترددات المتاحة. كل ما (N) زاد، المسافة بين الخلايا
+                        المتشابهة بتزيد والتداخل بيقل، بس سعة المحطة الواحدة بتقل لأننا بنقسم الـ Bandwidth على عدد
+                        أكبر.
+                    </div>
+                </div>
+            </section>
+
+            <!-- PRACTICE ZONE (QUIZ) -->
+            <section class="quiz-section">
+                <h2 style="text-align: center; color: var(--success); font-size: 2.2rem; margin-bottom: 3rem;">
+                    Practice Arena 🎯
+                </h2>
+
+                <div id="quiz-container">
+                    <div class="question-card" data-correct="1">
+                        <div class="question-text">1. In which wireless mode do devices communicate directly
+                            (Peer-to-Peer) without an Access Point?</div>
+                        <div class="options-container">
+                            <button class="option-btn" onclick="checkAnswer(this, 0)">A) Infrastructure Mode
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 1)">B) Ad-hoc Mode
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 2)">C) Wired Mode
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 3)">D) Server Client Mode
+                                <span></span></button>
+                        </div>
+                        <div class="explanation-box"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 7: TCP & RDT</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body><button class="menu-toggle" onclick="toggleSidebar()">? Menu</button>
+
+    <nav class="sidebar" id="sidebar">
+        <h2>Contents</h2>
+        <ul class="nav-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="chapter1.html">Ch 1: Fundamentals</a></li>
+            <li><a href="chapter2.html">Ch 2: Hardware</a></li>
+            <li><a href="chapter3.html">Ch 3: Delay & Time</a></li>
+            <li><a href="chapter4.html">Ch 4: Security</a></li>
+            <li><a href="chapter5.html">Ch 5: HTTP (App)</a></li>
+            <li><a href="chapter6.html">Ch 6: SMTP & DNS</a></li>
+            <li><a href="chapter7.html" class="active">Ch 7: Transport & UDP</a></li>
+            <li><a href="chapter8.html">Ch 8: RDT & TCP</a></li>
+            <li><a href="chapter9.html">Ch 9: Sheet Solutions</a></li>
+            <li><a href="chapter10.html">Ch 10: IP & Subnetting</a></li>
+            <li><a href="chapter11.html">Ch 11: Routing Algorithms</a></li>
+            <li><a href="chapter12.html">Ch 12: Wireless Part 1</a></li>
+            <li><a href="chapter13.html">Ch 13: Wireless Part 2</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="chapter-container">
+            <div class="chapter-header-block">
+                <div class="breadcrumb">Chapter 07</div>
+                <h1>Transport Layer & UDP</h1>
+            </div>
+
+            <!-- 1. Logical Communication -->
+            <div class="content-card">
+                <h2>1. Transport Services & Protocols</h2>
+                <p>The Transport Layer provides <strong>logical communication</strong> between application processes
+                    running on different hosts.</p>
+                <p>It runs <strong>only</strong> on the end systems (sender/receiver), not on network routers.</p>
+
+                <div style="display: flex; gap: 2rem; margin: 1.5rem 0; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 300px;">
+                        <img src="ch7_sender_actions.png" alt="Sender Actions"
+                            style="width: 100%; border-radius: 8px; border: 1px solid var(--border);">
+                        <p
+                            style="text-align: center; color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+                            <strong>Sender:</strong> Breaks app messages into <em>Segments</em>, adds header.
+                        </p>
+                    </div>
+                    <div style="flex: 1; min-width: 300px;">
+                        <img src="ch7_receiver_actions.png" alt="Receiver Actions"
+                            style="width: 100%; border-radius: 8px; border: 1px solid var(--border);">
+                        <p
+                            style="text-align: center; color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+                            <strong>Receiver:</strong> Reassembles segments, passes to app.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    style="background: rgba(88, 166, 255, 0.1); padding: 1.5rem; border-radius: 8px; border-right: 4px solid var(--accent); text-align: right; direction: rtl; margin-top: 1rem;">
+                    <h3 style="color: var(--accent); margin-top: 0;">يعني إيه Logical Communication؟</h3>
+                    <p>يعني كأن البرنامجين (مثلاً Chrome و Web Server) متوصلين بسلك مباشر ببعض، مع إن في الحقيقة الداتا
+                        بتمشي في روترات وكابلات كتير جداً.</p>
+                    <p><strong>الفرق الجوهري:</strong> الـ Network Layer بتوصل "جواب" من بيت لبيت (Host-to-Host).<br>
+                        الـ Transport Layer بتوصل "الجواب" ده من باب البيت لحد إيد الشخص اللي عايشه جوه
+                        (Process-to-Process).</p>
+                </div>
+            </div>
+
+            <!-- 2. Multiplexing & Demultiplexing -->
+            <div class="content-card">
+                <h2>2. Multiplexing & Demultiplexing</h2>
+                <p>How does a computer handle multiple network apps (Chrome, Spotify, Zoom) at the same time?</p>
+
+                <div style="display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem;">
+                    <div style="flex: 1; min-width: 300px;">
+                        <img src="ch7_ports_def.png" alt="Port Numbers"
+                            style="width: 100%; border-radius: 8px; border: 1px solid var(--border);">
+                    </div>
+                    <div style="flex: 1; min-width: 300px;">
+                        <h3>The Socket</h3>
+                        <p>To identify a specific process, we need a <strong>Socket</strong>:</p>
+                        <div
+                            style="background: rgba(255, 255, 255, 0.05); padding: 1rem; border: 1px solid var(--border); border-radius: 6px; font-family: monospace; font-size: 1.1rem; text-align: center;">
+                            IP Address : Port Number
+                        </div>
+                        <ul style="margin-top: 1rem;">
+                            <li><strong>Multiplexing (Sender):</strong> Gathering data from multiple sockets, enveloping
+                                each chunk with a header, and sending it out.</li>
+                            <li><strong>Demultiplexing (Receiver):</strong> Looking at the <em>Destination Port</em> in
+                                the header to direct the segment to the correct socket.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div
+                    style="background: rgba(46, 160, 67, 0.1); padding: 1.5rem; border-radius: 8px; border-right: 4px solid var(--success); text-align: right; direction: rtl;">
+                    <p><strong>مثال عملي (Multiplexing):</strong></p>
+                    <p>تخيل إنك "ساعي بريد" في شركة (الكمبيوتر). الشركة فيها موظفين كتير (Apps). كل موظف عايز يبعت جواب.
+                        إنت بتلم الجوابات دي كلها، وتحطها في شنطة واحدة (IP Datagrams) وتبعتها.</p>
+                    <p><strong>مثال عملي (Demultiplexing):</strong></p>
+                    <p>لما الجوابات ترجع، إنت بتبص على "الاسم" أو "رقم المكتب" (Port Number) عشان تدي كل موظف جوابه
+                        الخاص بيه، ماتديش جواب Zoom لـ Chrome بالغلط!</p>
+                </div>
+            </div>
+
+            <!-- 3. UDP Deep Dive -->
+            <div class="content-card">
+                <h2>3. UDP (User Datagram Protocol) - Deep Dive</h2>
+                <p>RFC 768. The definition of "No Frills". It does almost nothing other than multiplexing and error
+                    checking.</p>
+
+                <h3 style="margin-top: 2rem; color: var(--accent);">A. The UDP Header</h3>
+                <p>Total Size: <strong>8 Bytes</strong> only! (Very lightweight).</p>
+
+                <!-- CSS Grid UDP Header -->
+                <div
+                    style="display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); border: 2px solid var(--border); border-radius: 8px; overflow: hidden; margin: 1.5rem 0; font-family: monospace;">
+                    <div style="background: rgba(255,255,255,0.03); padding: 1rem; text-align: center;">
+                        <span style="color: #ff7b72;">Source Port #</span><br>(16 bits)
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); padding: 1rem; text-align: center;">
+                        <span style="color: #ff7b72;">Dest Port #</span><br>(16 bits)
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); padding: 1rem; text-align: center;">
+                        <span style="color: #79c0ff;">Length</span><br>(Header + Data)
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); padding: 1rem; text-align: center;">
+                        <span style="color: #d2a8ff;">Checksum</span><br>(Error Check)
+                    </div>
+                    <div
+                        style="grid-column: span 2; background: rgba(88, 166, 255, 0.15); padding: 3rem 1rem; text-align: center; color: var(--text-main); font-weight: bold;">
+                        Application Data (Payload)
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 2rem; color: var(--accent);">B. Why use UDP if it's "Unreliable"?</h3>
+                <ul style="line-height: 1.8;">
+                    <li><strong>No Connection Establishment:</strong> No RTT negotiation delay. Sends immediately. (Good
+                        for DNS).</li>
+                    <li><strong>Simple:</strong> No connection state at sender/receiver. Server can handle more users.
+                    </li>
+                    <li><strong>Small Header:</strong> 8 bytes overhead vs TCP's 20 bytes.</li>
+                    <li><strong>No Congestion Control:</strong> It can blast data as fast as the link allows (Good for
+                        Real-time Streaming, even if packet loss occurs).</li>
+                </ul>
+
+                <h3 style="margin-top: 2rem; color: var(--accent);">C. UDP Checksum (The Math)</h3>
+                <p>Goal: Detect "flipped bits" (0 becomes 1 or vice versa) during transmission.</p>
+
+                <div
+                    style="background: rgba(255, 255, 255, 0.05); padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">
+                    <p><strong>Step 1:</strong> Treat segment contents as sequence of 16-bit integers.</p>
+                    <p><strong>Step 2:</strong> Sum them up.</p>
+                    <p><strong>Step 3:</strong> If there's a "Carry" (Overflow), wrap it around and add it to the
+                        result.</p>
+                    <p><strong>Step 4:</strong> Take the <strong>1's Complement</strong> (Flip all bits) to get
+                        Checksum.</p>
+
+                    <div style="margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1rem;">
+                        <strong style="color: #d2a8ff;">Example (16-bit Addition):</strong>
+                        <pre
+                            style="background: transparent; border: none; font-family: monospace; color: var(--text-secondary); margin-top: 0.5rem;">
+  1 1 1 0 0 1 1 0 0 1 1 0 0 1 1 0
++ 1 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1
+---------------------------------
+1 1 0 1 1 1 0 1 1 1 0 1 1 1 0 1 1  (Sum has 17 bits!)
+^
+|___ WRAP AROUND (Add the Carry)
+   +                            1
+---------------------------------
+  1 0 1 1 1 0 1 1 1 0 1 1 1 1 0 0  (Final Sum)
+  0 1 0 0 0 1 0 0 0 1 0 0 0 0 1 1  (Checksum: 1's Complement)
+                        </pre>
+                    </div>
+                </div>
+
+                <div
+                    style="background: rgba(255, 215, 0, 0.1); border-left: 5px solid #ffd700; padding: 1rem; direction: rtl; text-align: right;">
+                    <strong>هل الـ Checksum بيضمن 100% إن مفيش غلط؟</strong>
+                    <br>
+                    لا! ده حماية "ضعيفة" (Weak Protection). ممكن بتين يتغيروا بطريقة تخلي المجموع يطلع هو هو. بس هو
+                    بيصطاد الغلطات الشائعة.
+                </div>
+
+            </div>
+
+            <!-- PRACTICE ZONE (QUIZ) -->
+            <section class="quiz-section">
+                <h2 style="text-align: center; color: var(--success); font-size: 2.2rem; margin-bottom: 3rem;">
+                    Practice Arena 🎯
+                </h2>
+
+                <div id="quiz-container">
+                    <div class="question-card" data-correct="0">
+                        <div class="question-text">1. UDP is known as a ________ protocol because it doesn't build a
+                            session before sending.</div>
+                        <div class="options-container">
+                            <button class="option-btn" onclick="checkAnswer(this, 0)">A) Connectionless
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 1)">B) Reliable <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 2)">C) Persistent
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 3)">D) Stateful <span></span></button>
+                        </div>
+                        <div class="explanation-box"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>

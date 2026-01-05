@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 5: Application Layer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body><button class="menu-toggle" onclick="toggleSidebar()">? Menu</button>
+
+    <nav class="sidebar" id="sidebar">
+        <h2>Contents</h2>
+        <ul class="nav-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="chapter1.html">Ch 1: Fundamentals</a></li>
+            <li><a href="chapter2.html">Ch 2: Hardware</a></li>
+            <li><a href="chapter3.html">Ch 3: Delay & Time</a></li>
+            <li><a href="chapter4.html">Ch 4: Security</a></li>
+            <li><a href="chapter5.html" class="active">Ch 5: HTTP (App)</a></li>
+            <li><a href="chapter6.html">Ch 6: SMTP & DNS</a></li>
+            <li><a href="chapter7.html">Ch 7: Transport (UDP)</a></li>
+            <li><a href="chapter8.html">Ch 8: TCP (Reliability)</a></li>
+            <li><a href="chapter9.html">Ch 9: Sheet Solutions</a></li>
+            <li><a href="chapter10.html">Ch 10: IP & Subnetting</a></li>
+            <li><a href="chapter11.html">Ch 11: Routing Algorithms</a></li>
+            <li><a href="chapter12.html">Ch 12: Wireless Part 1</a></li>
+            <li><a href="chapter13.html">Ch 13: Wireless Part 2</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="chapter-container">
+            <div class="chapter-header-block">
+                <div class="breadcrumb">Chapter 05</div>
+                <h1>Application Layer (HTTP)</h1>
+            </div>
+
+            <!-- 1. What is the Web? -->
+            <div class="content-card">
+                <h2>1️⃣ What is the Web?</h2>
+                <div
+                    style="background: rgba(88, 166, 255, 0.1); padding: 1.5rem; border-radius: 8px; border-right: 4px solid var(--accent); text-align: right; direction: rtl; margin-bottom: 1rem;">
+                    <p>الويب ببساطة عبارة عن صفحات (Web Pages).</p>
+                    <p><strong>Web page</strong> = مجموعة Objects</p>
+                    <p><strong>Object ممكن يكون:</strong> HTML file, Image (JPEG, PNG), Audio / Video, Java applet …etc
+                    </p>
+                    <p>كل Object ليه <strong>URL</strong></p>
+                </div>
+
+                <div class="diagram-box">
+                    <div style="font-family: monospace; font-size: 1.1rem;">
+                        <span style="color: var(--accent);">www.someschool.edu</span><span
+                            style="color: var(--text-secondary);">/someDept/pic.gif</span>
+                    </div>
+                    <div
+                        style="display: flex; justify-content: center; gap: 2rem; margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-secondary);">
+                        <div>Host name</div>
+                        <div>Path name</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. What is HTTP? -->
+            <div class="content-card">
+                <h2>2️⃣ What is HTTP?</h2>
+                <p><span class="highlight-blue">HTTP (HyperText Transfer Protocol)</span>: Application Layer Protocol
+                    for the Web.</p>
+
+                <div
+                    style="background: rgba(88, 166, 255, 0.1); padding: 1.5rem; border-radius: 8px; border-right: 4px solid var(--accent); text-align: right; direction: rtl; margin-top: 1rem;">
+                    <p>هو بروتوكول طبقة التطبيق (Application Layer Protocol) الخاص بالويب.</p>
+                    <h3 style="color: var(--accent); margin-top: 1rem;">Client / Server Model:</h3>
+                    <ul style="list-style-position: inside;">
+                        <li><strong>Client:</strong> المتصفح (Browser) [يطلب البيانات -> يستقبلها -> يعرضها]</li>
+                        <li><strong>Server:</strong> Web Server [يرد على الطلبات ويبعت Objects]</li>
+                    </ul>
+                    <p><strong> أمثلة:</strong></p>
+                    <p>Client: Chrome, Firefox, Safari</p>
+                    <p>Server: Apache Web Server</p>
+                </div>
+            </div>
+
+            <!-- 3. HTTP uses TCP & Stateless -->
+            <div class="content-card">
+                <h2>3️⃣ HTTP uses TCP & is Stateless</h2>
+                <div style="text-align: right; direction: rtl; margin-bottom: 1.5rem;">
+                    <p><strong>HTTP مش شغال لوحده، ده بيستخدم TCP.</strong></p>
+                    <ol style="padding-right: 1.5rem;">
+                        <li>Client يعمل TCP connection مع Server على <span class="highlight">Port 80</span></li>
+                        <li>Server يقبل الاتصال</li>
+                        <li>HTTP request / response يتبادلوا</li>
+                        <li>TCP connection يتقفل</li>
+                    </ol>
+                </div>
+
+                <div
+                    style="background: rgba(255, 255, 255, 0.05); padding: 1rem; border-radius: 8px; border: 1px solid var(--border);">
+                    <h3 style="color: #ff7b72; margin-top: 0;">⚠️ HTTP Stateless</h3>
+                    <div style="text-align: right; direction: rtl;">
+                        <p>السيرفر مش بيفتكر أي طلبات قديمة.. كل request مستقل لوحده.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 & 5. Connections -->
+            <div class="content-card">
+                <h2>4️⃣ Types of HTTP Connections</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                    <!-- Non-Persistent -->
+                    <div style="border: 1px solid #ff7b72; border-radius: 8px; padding: 1rem;">
+                        <h3 style="color: #ff7b72;">🔴 Non-Persistent</h3>
+                        <p style="text-align: right; direction: rtl;">TCP connection لكل Object.</p>
+                        <p style="text-align: center; font-weight: bold;">1 Object -> 1 Connection</p>
+                        <p style="text-align: right; direction: rtl;">لو الصفحة فيها 10 صور -> 10 connections</p>
+                        <p style="text-align: right; direction: rtl; color: #ff7b72;"><strong> عيبها:</strong> بطيئة و
+                            overhead عالي.</p>
+                    </div>
+
+                    <!-- Persistent -->
+                    <div style="border: 1px solid var(--success); border-radius: 8px; padding: 1rem;">
+                        <h3 style="color: var(--success);">Persistent</h3>
+                        <p style="text-align: right; direction: rtl;">TCP connection واحدة.</p>
+                        <p style="text-align: center; font-weight: bold;">Multiple Objects -> 1 Connection</p>
+                        <p style="text-align: right; direction: rtl; color: var(--success);"><strong>ميزتها:</strong>
+                            أسرع وأفضل.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Response Time -->
+            <div class="content-card">
+                <h2>6️⃣ HTTP Response Time</h2>
+                <div style="text-align: right; direction: rtl;">
+                    <p><strong>مصطلح مهم:</strong> <span class="highlight">RTT (Round Trip Time)</span> = وقت الذهاب
+                        والعودة بين client و server.</p>
+                </div>
+
+                <h3>Response Time (per object)</h3>
+                <ul style="list-style: none;">
+                    <li>1 RTT -> TCP connection</li>
+                    <li>1 RTT -> request + first response</li>
+                    <li>file transmission time</li>
+                </ul>
+
+                <div class="diagram-box" style="border-color: var(--accent);">
+                    <strong style="color: var(--accent);">القانون (Non-Persistent):</strong><br>
+                    Response time = 2 RTT + transmission time
+                </div>
+            </div>
+
+            <!-- 7. Cookies -->
+            <div class="content-card">
+                <h2>7️⃣ HTTP Cookies</h2>
+                <p>Cookies are used because HTTP is stateless.</p>
+
+                <div
+                    style="background: rgba(88, 166, 255, 0.1); padding: 1.5rem; border-radius: 8px; border-right: 4px solid var(--accent); text-align: right; direction: rtl; margin-top: 1rem;">
+                    <p><strong>استخداماتها:</strong> Login, Shopping carts, Recommendations, User session tracking.</p>
+                    <p><strong>مكونات الـ Cookies:</strong></p>
+                    <ol style="padding-right: 1.5rem;">
+                        <li>Cookie header في HTTP response</li>
+                        <li>Cookie header في HTTP request</li>
+                        <li>Cookie file عند العميل (Browser)</li>
+                        <li>Database عند السيرفر</li>
+                    </ol>
+                    <p>أول مرة تزور موقع -> السيرفر يديك Cookie ID. بعد كده أي request -> تبعت
+                        الـ Cookie.. السيرفر يعرفك.</p>
+                </div>
+            </div>
+
+            <!-- 8, 9, 10, 11. Caching -->
+            <div class="content-card">
+                <h2>8️⃣ Web Caching (Proxy Server)</h2>
+                <div style="text-align: right; direction: rtl;">
+                    <p><strong>Web Cache</strong> = وسيط بين client و server.</p>
+                    <p><strong>شغله:</strong> Browser يبعت الطلب للـ cache. لو object موجود -> يرجعه فورًا. لو مش موجود
+                        -> cache يجيبه من server ويخزنه.</p>
+                    <p><strong>الهدف:</strong> تقليل response time، وتقليل الضغط على الإنترنت، وتحسين الأداء.</p>
+                </div>
+
+                <h3 style="margin-top: 2rem;">🔟 Performance Example</h3>
+                <div class="diagram-box">
+                    <p><strong>Without Cache:</strong> Access link ~97% busy -> Queuing Delay HUGE -> Slow</p>
+                    <div style="margin: 1rem 0; width: 100%; height: 1px; background: var(--border);"></div>
+                    <p><strong>With Cache:</strong> 40% requests hit cache -> Link traffic drops -> FAST</p>
+                </div>
+
+                <div
+                    style="background: rgba(255, 215, 0, 0.1); padding: 1.5rem; border-radius: 8px; border: 1px solid #ffd700; margin-top: 1.5rem;">
+                    <h3 style="color: #ffd700; margin-top: 0; text-align: center;"> الخلاصة السريعة </h3>
+                    <ul
+                        style="list-style: none; text-align: right; direction: rtl; font-size: 1.1rem; line-height: 1.8;">
+                        <li>HTTP = Application layer protocol</li>
+                        <li>HTTP uses TCP</li>
+                        <li>HTTP is Stateless</li>
+                        <li>Non-persistent → Connection لكل Object</li>
+                        <li>Persistent → Connection واحدة لكل الصفحة</li>
+                        <li>Response time = 2RTT + transmission time</li>
+                        <li>Cookies تحافظ على state</li>
+                        <li>Web cache يقلل delay و traffic</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PRACTICE ZONE (QUIZ) -->
+            <section class="quiz-section">
+                <h2 style="text-align: center; color: var(--success); font-size: 2.2rem; margin-bottom: 3rem;">
+                    Practice Arena 🎯
+                </h2>
+
+                <div id="quiz-container">
+                    <div class="question-card" data-correct="2">
+                        <div class="question-text">1. HTTP is correctly described as a ________ protocol because it does
+                            not maintain info about past requests.</div>
+                        <div class="options-container">
+                            <button class="option-btn" onclick="checkAnswer(this, 0)">A) Persistent
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 1)">B) Stateful <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 2)">C) Stateless
+                                <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 3)">D) Symmetric
+                                <span></span></button>
+                        </div>
+                        <div class="explanation-box"></div>
+                    </div>
+
+                    <div class="question-card" data-correct="2">
+                        <div class="question-text">2. Which HTTP Status code means 'OK' and indicates that the request
+                            has succeeded?</div>
+                        <div class="options-container">
+                            <button class="option-btn" onclick="checkAnswer(this, 0)">A) 404 <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 1)">B) 500 <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 2)">C) 200 <span></span></button>
+                            <button class="option-btn" onclick="checkAnswer(this, 3)">D) 301 <span></span></button>
+                        </div>
+                        <div class="explanation-box"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
